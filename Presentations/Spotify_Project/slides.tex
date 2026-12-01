@@ -130,6 +130,15 @@ Continuous outcome & Approx. & Popularity is an integer from 0 to 100 \\
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Why a Score Instead of Raw Streams?}
+\begin{itemize}
+  \item \textbf{Raw streams are extremely skewed:} the top artist has 58$\times$ the median lifetime streams and 98$\times$ the median daily streams
+  \item Raw values would let a few superstars drive the slope; \textbf{percentile ranks} are bounded (0--100), robust to outliers and easy to read
+  \item \textbf{Lifetime and daily streams correlate at 0.79:} entering both would split one fame effect between two overlapping variables
+  \item \textbf{Averaging} keeps long-run fame and current momentum; equal weights avoid tuning the score on popularity
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Baseline Model (M0)}
 \[
 Q_\tau(Y_i) = \beta_0(\tau) + \sum_{j=1}^{10}\beta_j(\tau)\,x_{ij} + \gamma(\tau)\,\text{APS}_i
@@ -264,11 +273,22 @@ M1 (+ covers)    & $-$0.002 & 0.003 & 0.026 & 0.042 & 0.058 \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Limitations and Future Work}
+\begin{frame}{Limitations}
 \begin{itemize}
-  \item Release year not yet controlled
-  \item Sample limited to ranked, well-known artists
-  \item Next: nonlinear quantile models, genre and year controls
+  \item Release year not controlled: cover style and popularity both track era
+  \item Sample limited to songs by ranked, well-known artists
+  \item One cover per album, but popularity is per song
+  \item Associations, not causal effects
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Future Work}
+\begin{itemize}
+  \item \textbf{More controls:} release year (from MusicBrainz) and genre
+  \item \textbf{Nonlinear models:} quantile neural networks and quantile regression forests, to capture interactions such as cover styles that help only famous artists
+  \item \textbf{Robustness:} mask the text on covers to test whether CLIP is reading artist names; vary the number of components
+  \item \textbf{Visual summaries:} the ``average'' cover at each popularity quantile
+  \item \textbf{More modalities:} lyrics and audio spectrograms; less-known artists
 \end{itemize}
 \end{frame}
 

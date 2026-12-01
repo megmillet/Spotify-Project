@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796096116.68231 "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/slides.tex" "slides.pdf" "slides" 1796096123.05682 0
+["pdflatex"] 1796096332.20182 "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/slides.tex" "slides.pdf" "slides" 1796096338.49557 0
   "Images/aps_quantile_lines.png" 1796116700 295522 e4e20bf95b0b69b2bc3159f30f14bb24 ""
   "Images/correlation_matrix.png" 1796096054 124543 f65d682ebd244177fa25b7d40878ec60 ""
   "Images/extremes_z_pc1.jpg" 1796116700 357938 e660e129b94124b7c74e9e6dbe10f705 ""
@@ -7,7 +7,7 @@
   "Images/k_sensitivity.png" 1796116700 117522 9d5fe4d7e0d4b2ef1f70fb56a1f6549d ""
   "Images/model_coefficients_by_quantile.png" 1796116702 303784 35afb3c693e6f4eba86116595308d181 ""
   "Images/pipeline.pdf" 1796116700 80540 8df1666c09118d59644c7a24cdd8bd3a ""
-  "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/slides.tex" 1796096115 10473 6e04ea13c03acafd4639a73cfe9d70d9 ""
+  "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/slides.tex" 1796096324 11796 cb5075747adb507353b9c25cb42cb684 ""
   "c:/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1717941410 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "c:/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1717941969 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "c:/texlive/2024/texmf-dist/fonts/tfm/jknappen/ec/tcss0900.tfm" 1717941735 1536 ba0169ee8bc017972775b933313cbbb0 ""
@@ -254,10 +254,10 @@
   "c:/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1717945248 5528846 47cdb80fb017a8505c1f8b75ba228bf0 ""
   "c:/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1717945768 8238541 8bb5dd1c6991a8385725e42a2fb07b2a ""
   "c:/texlive/2024/texmf.cnf" 1717945200 713 e69b156964470283e0530f5060668171 ""
-  "slides.aux" 1796096122 5336 8fad8c37b684e9eb625f2ec00df4e709 "pdflatex"
-  "slides.nav" 1796096122 3542 7d956f1445d220caa8e95af753fde3ad "pdflatex"
-  "slides.out" 1796096122 307 0354f3b6b230cbbc4a0baf7b6e29da86 "pdflatex"
-  "slides.tex" 1796096115 10473 6e04ea13c03acafd4639a73cfe9d70d9 ""
+  "slides.aux" 1796096338 5593 a2551cdcd35c4a58a2005a04119be0cd "pdflatex"
+  "slides.nav" 1796096338 3727 7d8d07d7b69f9cce52b4258bcbbace34 "pdflatex"
+  "slides.out" 1796096338 307 0354f3b6b230cbbc4a0baf7b6e29da86 "pdflatex"
+  "slides.tex" 1796096324 11796 cb5075747adb507353b9c25cb42cb684 ""
   (generated)
   "slides.aux"
   "slides.log"

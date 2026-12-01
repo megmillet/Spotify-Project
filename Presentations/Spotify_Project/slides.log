@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.6.9)  30 NOV 2026 21:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.6.9)  30 NOV 2026 21:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -898,82 +898,82 @@ LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
 [16
 
 ]
-<Images/correlation_matrix.png, id=178, 549.252pt x 433.62pt>
-File: Images/correlation_matrix.png Graphic file (type png)
-<use Images/correlation_matrix.png>
-Package pdftex.def Info: Images/correlation_matrix.png  used on input line 186.
-(pdftex.def)             Requested size: 231.20387pt x 182.52722pt.
-
 
 [17
 
- <./Images/correlation_matrix.png>]
+]
+<Images/correlation_matrix.png, id=183, 549.252pt x 433.62pt>
+File: Images/correlation_matrix.png Graphic file (type png)
+<use Images/correlation_matrix.png>
+Package pdftex.def Info: Images/correlation_matrix.png  used on input line 195.
+(pdftex.def)             Requested size: 231.20387pt x 182.52722pt.
+
 
 [18
 
-]
+ <./Images/correlation_matrix.png>]
 
 [19
 
 ]
-<Images/model_coefficients_by_quantile.png, id=199, 1156.32pt x 722.7pt>
-File: Images/model_coefficients_by_quantile.png Graphic file (type png)
-<use Images/model_coefficients_by_quantile.png>
-Package pdftex.def Info: Images/model_coefficients_by_quantile.png  used on input line 202.
-(pdftex.def)             Requested size: 299.3481pt x 187.09135pt.
-
 
 [20
 
- <./Images/model_coefficients_by_quantile.png>]
-<Images/aps_quantile_lines.png, id=206, 614.295pt x 375.804pt>
-File: Images/aps_quantile_lines.png Graphic file (type png)
-<use Images/aps_quantile_lines.png>
-Package pdftex.def Info: Images/aps_quantile_lines.png  used on input line 215.
-(pdftex.def)             Requested size: 239.00558pt x 146.21318pt.
+]
+<Images/model_coefficients_by_quantile.png, id=204, 1156.32pt x 722.7pt>
+File: Images/model_coefficients_by_quantile.png Graphic file (type png)
+<use Images/model_coefficients_by_quantile.png>
+Package pdftex.def Info: Images/model_coefficients_by_quantile.png  used on input line 211.
+(pdftex.def)             Requested size: 299.3481pt x 187.09135pt.
 
 
 [21
 
- <./Images/aps_quantile_lines.png>]
+ <./Images/model_coefficients_by_quantile.png>]
+<Images/aps_quantile_lines.png, id=211, 614.295pt x 375.804pt>
+File: Images/aps_quantile_lines.png Graphic file (type png)
+<use Images/aps_quantile_lines.png>
+Package pdftex.def Info: Images/aps_quantile_lines.png  used on input line 224.
+(pdftex.def)             Requested size: 239.00558pt x 146.21318pt.
+
 
 [22
 
-]
-<Images/k_sensitivity.png, id=218, 578.16pt x 303.534pt>
-File: Images/k_sensitivity.png Graphic file (type png)
-<use Images/k_sensitivity.png>
-Package pdftex.def Info: Images/k_sensitivity.png  used on input line 238.
-(pdftex.def)             Requested size: 356.36469pt x 187.09135pt.
-
+ <./Images/aps_quantile_lines.png>]
 
 [23
 
- <./Images/k_sensitivity.png>]
-<Images/extremes_z_pc2.jpg, id=225, 2288.55pt x 707.64375pt>
-File: Images/extremes_z_pc2.jpg Graphic file (type jpg)
-<use Images/extremes_z_pc2.jpg>
-Package pdftex.def Info: Images/extremes_z_pc2.jpg  used on input line 246.
-(pdftex.def)             Requested size: 398.3386pt x 123.17004pt.
+]
+<Images/k_sensitivity.png, id=223, 578.16pt x 303.534pt>
+File: Images/k_sensitivity.png Graphic file (type png)
+<use Images/k_sensitivity.png>
+Package pdftex.def Info: Images/k_sensitivity.png  used on input line 247.
+(pdftex.def)             Requested size: 356.36469pt x 187.09135pt.
 
 
 [24
 
- <./Images/extremes_z_pc2.jpg>]
-<Images/extremes_z_pc1.jpg, id=231, 2288.55pt x 707.64375pt>
-File: Images/extremes_z_pc1.jpg Graphic file (type jpg)
-<use Images/extremes_z_pc1.jpg>
-Package pdftex.def Info: Images/extremes_z_pc1.jpg  used on input line 254.
+ <./Images/k_sensitivity.png>]
+<Images/extremes_z_pc2.jpg, id=230, 2288.55pt x 707.64375pt>
+File: Images/extremes_z_pc2.jpg Graphic file (type jpg)
+<use Images/extremes_z_pc2.jpg>
+Package pdftex.def Info: Images/extremes_z_pc2.jpg  used on input line 255.
 (pdftex.def)             Requested size: 398.3386pt x 123.17004pt.
 
 
 [25
 
- <./Images/extremes_z_pc1.jpg>]
+ <./Images/extremes_z_pc2.jpg>]
+<Images/extremes_z_pc1.jpg, id=237, 2288.55pt x 707.64375pt>
+File: Images/extremes_z_pc1.jpg Graphic file (type jpg)
+<use Images/extremes_z_pc1.jpg>
+Package pdftex.def Info: Images/extremes_z_pc1.jpg  used on input line 263.
+(pdftex.def)             Requested size: 398.3386pt x 123.17004pt.
+
 
 [26
 
-]
+ <./Images/extremes_z_pc1.jpg>]
 
 [27
 
@@ -988,6 +988,14 @@ Package pdftex.def Info: Images/extremes_z_pc1.jpg  used on input line 254.
 ]
 
 [30
+
+]
+
+[31
+
+]
+
+[32
 
 ]
 \tf@nav=\write6
@@ -1008,18 +1016,18 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: 0354F3B6B230CBBC4A0BAF7B6E29DA86;307.
  ) 
 Here is how much of TeX's memory you used:
- 25364 strings out of 473600
- 507633 string characters out of 5732738
+ 25372 strings out of 473600
+ 507703 string characters out of 5732738
  1934894 words of memory out of 5000000
- 47651 multiletter control sequences out of 15000+600000
+ 47655 multiletter control sequences out of 15000+600000
  577261 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,13n,123p,1951b,758s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfss1095.pfb>
-Output written on slides.pdf (30 pages, 1554666 bytes).
+Output written on slides.pdf (32 pages, 1557453 bytes).
 PDF statistics:
- 364 PDF objects out of 1000 (max. 8388607)
- 262 compressed objects within 3 object streams
- 65 named destinations out of 1000 (max. 500000)
+ 376 PDF objects out of 1000 (max. 8388607)
+ 272 compressed objects within 3 object streams
+ 69 named destinations out of 1000 (max. 500000)
  110 words of extra memory for PDF output out of 10000 (max. 10000000)
 

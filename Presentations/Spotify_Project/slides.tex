@@ -6,7 +6,7 @@
 \title[Judging a Song by Its Album Cover]{Judging a Song by Its Album Cover}
 \subtitle{Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art}
 \author[Millet, Solomon, Vrba, Yinzime]{Megan Millet \and Gbenga Solomon \and Carson Vrba \and Priscilla Yinzime}
-\institute[Illinois Tech]{Department of Applied Mathematics\\ Illinois Institute of Technology}
+\institute[Illinois Tech]{Department of Applied Mathematics, Illinois Institute of Technology}
 \date{}
 
 \AtBeginSection[]{\begin{frame}\sectionpage\end{frame}}
@@ -27,6 +27,7 @@
 \begin{frame}{Building the Model Step by Step}
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Step & Adds & Question it answers \\
@@ -169,12 +170,19 @@ Q_\tau(Y_i) = \underbrace{\beta_0(\tau) + \mathbf{x}_i^\top\boldsymbol\beta(\tau
 \end{frame}
 
 \begin{frame}{Relationships Among Predictors}
+\begin{columns}[c]
+\column{0.4\textwidth}
+\small
 \begin{itemize}
-  \item Strongest correlations: energy--loudness ($+0.73$), acousticness--energy ($-0.61$), acousticness--loudness ($-0.48$)
-  \item Largest variance inflation factor, $\text{VIF}_j = 1/(1 - R_j^2)$, is 3.45 (energy), well below the usual cutoff of 5--10
-  \item APS is nearly uncorrelated with the audio features ($|r| \le 0.10$)
-  \item Cover components are uncorrelated with each other by construction (PCA)
+  \item Popularity barely correlates with any single predictor ($|r| \le 0.13$)
+  \item Strongest pair: energy--loudness ($+0.73$)
+  \item Largest variance inflation factor, $\text{VIF} = 1/(1 - R_j^2)$, is 3.45: no multicollinearity problem
+  \item APS is nearly uncorrelated with the audio features
 \end{itemize}
+\column{0.58\textwidth}
+\centering
+\includegraphics[height=0.8\textheight]{Images/correlation_matrix.png}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Why Clustered Errors and Grouped Cross-Validation?}

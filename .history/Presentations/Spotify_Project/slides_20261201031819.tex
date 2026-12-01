@@ -1,0 +1,285 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+
+\title[Judging a Song by Its Album Cover]{Judging a Song by Its Album Cover}
+\subtitle{Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art}
+\author[Millet, Solomon, Vrba, Yinzime]{Megan Millet \and Gbenga Solomon \and Carson Vrba \and Priscilla Yinzime}
+\institute[Illinois Tech]{Department of Applied Mathematics\\ Illinois Institute of Technology}
+\date{}
+
+\AtBeginSection[]{\begin{frame}\sectionpage\end{frame}}
+
+\begin{document}
+
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Motivation}
+\begin{itemize}
+  \item What makes a song popular on Spotify?
+  \item Popularity is skewed: hits and flops may follow different rules
+  \item Raj et al.\ (2023) used quantile regression on audio features only
+  \item Their models explain little (pseudo-$R^2$ of 0.01--0.07): something is missing
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Building the Model Step by Step}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Step & Adds & Question it answers \\
+\midrule
+Raj et al.\ (2023) & Audio features & How much does the sound explain? \\
+M0 & + Artist Popularity Score & Does fame matter beyond the sound? \\
+M1 & + Album-cover features & Do covers add anything beyond sound and fame? \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\normalsize Each step is fitted at every quantile and compared out of sample
+\end{frame}
+
+\section{Data}
+
+\begin{frame}{Data}
+\begin{itemize}
+  \item Kaggle Song Popularity Dataset: 18,835 songs, 10 Spotify audio features
+  \item Artists matched via MusicBrainz; APS from Spotify streaming counts
+  \item Album covers from the Cover Art Archive
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Preprocessing}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step & Songs remaining & Removed \\
+\midrule
+Rows in the Kaggle file & 18,835 & -- \\
+After removing exact duplicate rows & 14,926 & 3,909 \\
+After removing tempo $=0$ & 14,924 & 2 \\
+After keeping songs whose artist has an APS (\textbf{M0}) & 6,181 & 8,743 \\
+After keeping songs with a downloaded cover (\textbf{M1}) & 6,008 & 173 \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\small Duplicates count songs twice and make standard errors too small, so we keep one copy.\\
+M0: 1,690 artists. M1: 1,663 artists, 4,330 distinct covers.
+\end{frame}
+
+\begin{frame}{Pipeline}
+\centering
+\includegraphics[width=\textwidth]{Images/pipeline.pdf}
+\end{frame}
+
+\section{Method}
+
+\begin{frame}{Why Quantile Regression?}
+\begin{itemize}
+  \item Popularity is skewed (mean 55, median 60), with a cluster of songs near zero
+  \item OLS residuals are non-normal and their variance is not constant
+  \item A single mean slope can hide different effects for hits and flops
+  \item Quantile regression fits each part of the distribution separately and is robust to outliers
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Quantile Regression}
+\[
+Q_\tau(Y \mid \mathbf{x}) = \mathbf{x}^\top \boldsymbol\beta(\tau),
+\qquad \tau \in \{0.10, 0.25, 0.50, 0.75, 0.90\}
+\]
+\begin{itemize}
+  \item A separate slope for each quantile of popularity
+  \item $\tau = 0.10$: what separates flops; $\tau = 0.90$: what separates hits
+  \item No constant-variance or normality assumption
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Model Assumptions}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Assumption & Needed for QR? & What we found / did \\
+\midrule
+Normal errors & No & OLS residuals non-normal (Jarque--Bera $p < 0.001$) \\
+Constant variance & No & Breusch--Pagan LM $= 39.8$, $p < 0.001$: rejected \\
+Independent songs & Yes & Same-artist songs dependent: clustered SEs \\
+Linear quantiles & Yes & Assumed; nonlinear models are future work \\
+Continuous outcome & Approx. & Popularity is an integer from 0 to 100 \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\normalsize Non-normal, heteroskedastic errors are a reason to use quantile regression
+\end{frame}
+
+\begin{frame}{Why Add Artist Popularity?}
+\begin{itemize}
+  \item Audio features ignore who performs the song
+  \item Famous artists get playlist placement, promotion and loyal listeners
+  \item APS combines long-run fame and current momentum:
+  \[
+  \text{APS} = 0.5\,P_{\text{lifetime streams}} + 0.5\,P_{\text{daily streams}} \in [0, 100]
+  \]
+  \item Nearly uncorrelated with the audio features ($|r| \le 0.10$), so it adds new information
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Baseline Model (M0)}
+\[
+Q_\tau(Y_i) = \beta_0(\tau) + \sum_{j=1}^{10}\beta_j(\tau)\,x_{ij} + \gamma(\tau)\,\text{APS}_i
+\]
+\begin{itemize}
+  \item 10 standardized audio features + Artist Popularity Score
+  \item Standardized, so each coefficient is in popularity points per SD
+  \item Standard errors clustered by artist
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Add Album Covers?}
+\begin{itemize}
+  \item The cover is the first thing a listener sees on Spotify
+  \item Cover design has been linked to chart performance (Joye et al., 2024)
+  \item Covers carry genre, era and style information that audio features miss
+  \item Published popularity models use audio, lyrics and metadata, not covers
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why CLIP and PCA?}
+\begin{itemize}
+  \item \textbf{CLIP:} a pretrained image model (400 million image--caption pairs) that captures style, mood and typography
+  \item Used as is: 6,008 covers are too few to train an image model
+  \item \textbf{PCA:} 512 CLIP numbers are too many for about 1,600 artist clusters
+  \item Keeps 20 uncorrelated directions and never uses popularity
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Adding Album Covers (M1)}
+\[
+Q_\tau(Y_i) = \underbrace{\beta_0(\tau) + \mathbf{x}_i^\top\boldsymbol\beta(\tau) + \gamma(\tau)\,\text{APS}_i}_{\text{M0}} + \mathbf{u}_i^\top\boldsymbol\theta(\tau)
+\]
+\begin{itemize}
+  \item $\mathbf{u}_i$: 20 principal components of the song's CLIP cover embedding
+  \item M0 is the special case $\boldsymbol\theta(\tau) = \mathbf{0}$, so the gain from covers is measured directly
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Relationships Among Predictors}
+\begin{itemize}
+  \item Strongest correlations: energy--loudness ($+0.73$), acousticness--energy ($-0.61$), acousticness--loudness ($-0.48$)
+  \item Largest variance inflation factor, $\text{VIF}_j = 1/(1 - R_j^2)$, is 3.45 (energy), well below the usual cutoff of 5--10
+  \item APS is nearly uncorrelated with the audio features ($|r| \le 0.10$)
+  \item Cover components are uncorrelated with each other by construction (PCA)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Clustered Errors and Grouped Cross-Validation?}
+\begin{itemize}
+  \item Songs by the same artist share fame, sound and audience: not independent
+  \item \textbf{Clustered standard errors} by artist avoid overstating significance
+  \item \textbf{5-fold cross-validation grouped by artist}: each model is tested on artists it has never seen
+  \item So the gain from covers reflects new songs and artists, not memorization
+\end{itemize}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{Audio Features and Artist Popularity}
+\centering
+\includegraphics[height=0.82\textheight]{Images/model_coefficients_by_quantile.png}
+\end{frame}
+
+\begin{frame}{Artist Popularity Lifts the Top, Not the Floor}
+\begin{columns}[c]
+\column{0.38\textwidth}
+\begin{itemize}
+  \item Strongest predictor from $\tau = 0.25$ up
+  \item About 3 points per SD at the median
+  \item 10th percentile barely moves
+\end{itemize}
+\column{0.6\textwidth}
+\includegraphics[width=\textwidth]{Images/aps_quantile_lines.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Album Covers}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Out-of-sample $R^1$ & $\tau=0.10$ & $0.25$ & $0.50$ & $0.75$ & $0.90$ \\
+\midrule
+M0 (audio + APS) & $-$0.001 & 0.009 & 0.023 & 0.036 & 0.049 \\
+M1 (+ covers)    & $-$0.002 & 0.003 & 0.026 & 0.042 & 0.058 \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\begin{itemize}
+  \item Covers improve the upper quantiles by 16--19\%
+  \item The gain is not explained by artist fame
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How Many Cover Components?}
+\centering
+\includegraphics[height=0.82\textheight]{Images/k_sensitivity.png}
+\end{frame}
+
+\begin{frame}{What the Covers Show: PC2}
+\centering
+\includegraphics[width=\textwidth]{Images/extremes_z_pc2.jpg}
+
+\medskip
+\small Portraits with large lettering (top) vs.\ minimalist designs (bottom); minimalist covers go with higher popularity
+\end{frame}
+
+\begin{frame}{What the Covers Show: PC1}
+\centering
+\includegraphics[width=\textwidth]{Images/extremes_z_pc1.jpg}
+
+\medskip
+\small Recent hip-hop covers (top) vs.\ 1960s--80s records and compilations (bottom): a release-era axis
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item \textbf{Sound:} audio features matter less than earlier work suggests
+  \item \textbf{Fame:} artist popularity is the most consistent predictor, lifting the middle and top
+  \item \textbf{Cover:} album covers help predict hits, not flops, beyond sound and fame
+  \item Nothing we measure predicts the lower tail well
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and Future Work}
+\begin{itemize}
+  \item Release year not yet controlled
+  \item Sample limited to ranked, well-known artists
+  \item Next: nonlinear quantile models, genre and year controls
+\end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+\footnotesize
+\begin{itemize}
+  \item Raj, R., Wadhvani, R., Rasool, A., \& Gupta, M. (2023). Quantile regression approach in analysis of factors affecting song popularity. \emph{ICSCCC 2023}.
+  \item Koenker, R., \& Bassett, G. (1978). Regression quantiles. \emph{Econometrica}, 46(1), 33--50.
+  \item Radford, A., et al.\ (2021). Learning transferable visual models from natural language supervision. \emph{ICML 2021}.
+  \item Joye, Y., et al.\ (2024). Set that record straight! Cardinal line orientations in music album artwork boost market performance and music consumption. \emph{Psychology \& Marketing}.
+  \item Parente, P.\ M.\ D.\ C., \& Santos Silva, J.\ M.\ C. (2016). Quantile regression with clustered data. \emph{Journal of Econometric Methods}, 5(1), 1--15.
+  \item M Yasser H. Song Popularity Dataset. Kaggle.
+  \item MusicBrainz and the Cover Art Archive, MetaBrainz Foundation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+\centering\Huge Thank you!\\
+\centering\Huge Questions?
+\end{frame}
+
+\end{document}

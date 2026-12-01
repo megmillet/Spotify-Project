@@ -18,9 +18,10 @@
 \begin{frame}{Motivation}
 \begin{itemize}
   \item What makes a song popular on Spotify?
-  \item Popularity is skewed: hits and flops may follow different rules
-  \item Raj et al.\ (2023) used quantile regression on audio features only
-  \item Their models explain little (pseudo-$R^2$ of 0.01--0.07): something is missing
+  \item Popularity is unevenly distributed: hit songs and flops may follow different rules
+  \item Raj et al.\ (2023) used quantile regression to study song popularity using audio features only
+  \item Their models had low pseudo-$R^2$ of 0.01--0.07): indicating limited predictive performance.
+  \item Our motivation: Can artist popularity and album-cover information provide additional predictive value beyond audio characteristics?
 \end{itemize}
 \end{frame}
 
@@ -43,11 +44,18 @@ M1 & + Album-cover features & Do covers add anything beyond sound and fame? \\
 
 \section{Data}
 
-\begin{frame}{Data}
 \begin{itemize}
-  \item Kaggle Song Popularity Dataset: 18,835 songs, 10 Spotify audio features
-  \item Artists matched via MusicBrainz; APS from Spotify streaming counts
-  \item Album covers from the Cover Art Archive
+\item \textbf{Spotify Song Popularity Dataset (Kaggle):}
+18,835 observations containing popularity scores and audio characteristics.
+
+\item \textbf{Audio features:}
+Ten predictors, including danceability, energy, tempo, acousticness, and valence.
+
+\item \textbf{Artist information:}
+Songs matched to artists using MusicBrainz; APS constructed from lifetime and daily Spotify streaming counts.
+
+\item \textbf{Album-cover information:}
+Images retrieved from the Cover Art Archive for M1.
 \end{itemize}
 \end{frame}
 

@@ -48,7 +48,7 @@ M1 & + Album-cover features & Do covers add anything beyond sound and fame? \\
 \begin{itemize}
   \item Kaggle Song Popularity Dataset: 18,835 songs, 10 Spotify audio features
   \item Artists matched via MusicBrainz; APS from Spotify streaming counts
-  \item Album covers from the Cover Art Archive
+  \item Album cover information from the Cover Art Archive
 \end{itemize}
 \end{frame}
 
@@ -60,7 +60,7 @@ Step & Songs remaining & Removed \\
 \midrule
 Rows in the Kaggle file & 18,835 & -- \\
 After removing exact duplicate rows & 14,926 & 3,909 \\
-After removing tempo $=0$ & 14,924 & 2 \\
+After removing  invalid tempo  & 14,924 & 2 \\
 After keeping songs whose artist has an APS (\textbf{M0}) & 6,181 & 8,743 \\
 After keeping songs with a downloaded cover (\textbf{M1}) & 6,008 & 173 \\
 \bottomrule

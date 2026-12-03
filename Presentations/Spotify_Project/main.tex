@@ -13,8 +13,6 @@
 \usepackage[numbers,square,sort&compress]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
-\usepackage{indentfirst}
-
 \definecolor{linkblue}{RGB}{0,51,153}
 \hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
   pdftitle={Judging a Song by Its Album Cover: Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art},
@@ -222,7 +220,7 @@ Pseudo-$R^2$ (out-of-sample) & $-$0.000 & 0.008 & 0.022 & 0.037 & 0.050 \\
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=\textwidth]{Images/model_coefficients_by_quantile.png}
+\includegraphics[width=0.88\textwidth]{Images/model_coefficients_by_quantile.png}
 \caption{M0 coefficients across quantiles with 95\% artist-clustered confidence intervals (black), compared with the OLS estimate and its 95\% interval (red). The APS panel is outlined.}\label{fig:m0}
 \end{figure}
 
@@ -230,7 +228,7 @@ Artist popularity is the strongest and most consistent predictor in the model. F
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.72\textwidth]{Images/aps_quantile_lines.png}
+\includegraphics[width=0.58\textwidth]{Images/aps_quantile_lines.png}
 \caption{Fitted popularity quantiles against the Artist Popularity Score, with audio features held at their mean (gray: individual songs). The lines fan out: APS raises the upper quantiles but leaves the 10th percentile almost flat.}\label{fig:aps}
 \end{figure}
 
@@ -244,7 +242,7 @@ Table~\ref{tab:m1} compares M0 and M1 on the same 6,008 songs and the same cross
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.72\textwidth]{Images/k_sensitivity.png}
+\includegraphics[width=0.58\textwidth]{Images/k_sensitivity.png}
 \caption{Out-of-sample pseudo-$R^2$ by number of CLIP cover components $k$ ($k = 0$ is M0, dashed line the main model with $k = 20$). Covers help most at the upper quantiles; at $\tau \le 0.25$ adding components only adds noise, and by $k = 50$ the fit falls again at every quantile, a sign of overfitting.}\label{fig:k}
 \end{figure}
 
@@ -273,31 +271,22 @@ To see which visual features drive the result, we have to interpret the componen
 \begin{table}[!tbp]
 \centering
 \caption{M1 coefficients of all 20 cover components (popularity points per +1 SD of the component score). Significance uses artist-clustered $p$-values with Holm correction across the 20 components at each $\tau$: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\label{tab:pcs}
-\small
-\begin{tabular}{@{}lrrrrr@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{\hspace{14pt}}lrrrrr@{}}
 \toprule
-Component & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+ & $\tau=0.10$ & $0.25$ & $0.50$ & $0.75$ & $0.90$ & & $\tau=0.10$ & $0.25$ & $0.50$ & $0.75$ & $0.90$ \\
 \midrule
-PC1  & 0.66 & 1.44 & 0.71 & 0.83 & 0.85$^{**}$ \\
-PC2  & $-$1.29 & $-$1.19 & $-$1.73$^{***}$ & $-$1.29$^{***}$ & $-$1.18$^{***}$ \\
-PC3  & $-$0.41 & 0.86 & 1.20$^{**}$ & 0.68 & 0.65 \\
-PC4  & $-$0.34 & $-$0.49 & $-$0.53 & $-$0.47 & $-$0.21 \\
-PC5  & 2.56 & 0.03 & 0.47 & 0.19 & 0.52 \\
-PC6  & 2.55$^{**}$ & 0.24 & $-$0.67 & $-$0.52 & $-$0.17 \\
-PC7  & $-$0.82 & $-$0.25 & 0.66 & 0.53 & 0.52 \\
-PC8  & $-$1.15 & $-$0.66 & 0.41 & 0.50 & 0.69$^{**}$ \\
-PC9  & 0.79 & 0.79 & 0.19 & 0.05 & 0.56$^{**}$ \\
-PC10 & $-$0.62 & $-$0.27 & 0.17 & $-$0.17 & $-$0.25 \\
-PC11 & $-$1.22 & 0.25 & 0.46 & 0.70$^{**}$ & 0.56 \\
-PC12 & 0.73 & 0.57 & 0.31 & 0.04 & $-$0.15 \\
-PC13 & 0.54 & 0.34 & 0.39 & 0.28 & $-$0.04 \\
-PC14 & $-$0.42 & 0.38 & $-$0.18 & $-$0.13 & $-$0.23 \\
-PC15 & $-$0.76 & $-$0.86 & $-$0.11 & $-$0.11 & 0.05 \\
-PC16 & 0.55 & 0.28 & $-$0.11 & $-$0.26 & $-$0.03 \\
-PC17 & 0.49 & 0.10 & $-$0.13 & $-$0.42 & $-$0.24 \\
-PC18 & 1.00 & 0.14 & 0.10 & $-$0.04 & $-$0.08 \\
-PC19 & 0.76 & $-$0.16 & 0.09 & 0.43 & 0.59 \\
-PC20 & $-$2.31$^{*}$ & $-$1.23 & $-$0.47 & $-$0.29 & $-$0.15 \\
+PC1 & 0.66 & 1.44 & 0.71 & 0.83 & 0.85$^{**}$ & PC11 & $-$1.22 & 0.25 & 0.46 & 0.70$^{**}$ & 0.56 \\
+PC2 & $-$1.29 & $-$1.19 & $-$1.73$^{***}$ & $-$1.29$^{***}$ & $-$1.18$^{***}$ & PC12 & 0.73 & 0.57 & 0.31 & 0.04 & $-$0.15 \\
+PC3 & $-$0.41 & 0.86 & 1.20$^{**}$ & 0.68 & 0.65 & PC13 & 0.54 & 0.34 & 0.39 & 0.28 & $-$0.04 \\
+PC4 & $-$0.34 & $-$0.49 & $-$0.53 & $-$0.47 & $-$0.21 & PC14 & $-$0.42 & 0.38 & $-$0.18 & $-$0.13 & $-$0.23 \\
+PC5 & 2.56 & 0.03 & 0.47 & 0.19 & 0.52 & PC15 & $-$0.76 & $-$0.86 & $-$0.11 & $-$0.11 & 0.05 \\
+PC6 & 2.55$^{**}$ & 0.24 & $-$0.67 & $-$0.52 & $-$0.17 & PC16 & 0.55 & 0.28 & $-$0.11 & $-$0.26 & $-$0.03 \\
+PC7 & $-$0.82 & $-$0.25 & 0.66 & 0.53 & 0.52 & PC17 & 0.49 & 0.10 & $-$0.13 & $-$0.42 & $-$0.24 \\
+PC8 & $-$1.15 & $-$0.66 & 0.41 & 0.50 & 0.69$^{**}$ & PC18 & 1.00 & 0.14 & 0.10 & $-$0.04 & $-$0.08 \\
+PC9 & 0.79 & 0.79 & 0.19 & 0.05 & 0.56$^{**}$ & PC19 & 0.76 & $-$0.16 & 0.09 & 0.43 & 0.59 \\
+PC10 & $-$0.62 & $-$0.27 & 0.17 & $-$0.17 & $-$0.25 & PC20 & $-$2.31$^{*}$ & $-$1.23 & $-$0.47 & $-$0.29 & $-$0.15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -316,7 +305,7 @@ The main limitation of the model is its linear form. Each conditional quantile i
 
 Each quantile is also fitted separately, without a constraint that the fitted quantiles be ordered, so for unusual combinations of predictors the predicted 75th percentile can fall below the predicted 50th. The models explain little of the variation in popularity (pseudo-$R^2$ of at most 0.06), and important determinants such as release year, genre, playlist placement, and promotion are not in the data. Because Spotify popularity rewards recent plays, release year is related to both cover style and popularity, and the release-era component PC1 shows that part of the cover signal reflects it. Since our aim is descriptive, these omitted variables do not invalidate the estimates, but they limit how the coefficients can be read: a cover component's coefficient may describe the era or market a cover belongs to rather than its design.
 
-The cover features depend on how CLIP was trained. Its 400 million image--caption pairs were collected from the internet with search queries built from English Wikipedia \citep{radford2021}, and models of this kind represent a concept well only if it appears often in their training data \citep{udandarao2024}. Famous, recent, and English-language releases are shared and described online far more often than others, so directions in CLIP's feature space can separate covers by how familiar or how Western they are, and not only by their design. Training on English image--text pairs weakens such models on content from other cultures and regions \citep{pouget2024}, and CLIP reproduces social and cultural associations present in its training data \citep{agarwal2021,wolfe2022}. PC8, which separates English-language pop groups from Spanish-language ballad singers, is likely an example. CLIP also reads text in images: printed words can change what it recognizes in a picture \citep{goh2021}, and spelling occupies its own subspace of the image features \citep{materzynska2022}. Because most covers show the artist's name or the album title, part of the cover signal may come from text rather than imagery. The check in Section~\ref{sec:results}, where adding the covers barely changes the APS coefficient, rules out that the cover signal is mainly artist fame, but it does not rule out language or market effects. PCA compresses the embeddings without using popularity, so the components are the directions in which covers differ most, which need not be the directions that matter most for popularity, and the number of components is a choice. We also report the out-of-sample gain from the cover without a confidence interval, so we cannot say how much of the gain at the upper quantiles could arise by chance.
+The cover features depend on how CLIP was trained. Its 400 million image--caption pairs were collected from the internet with search queries built from English Wikipedia \citep{radford2021}, and models of this kind represent a concept well only if it appears often in their training data \citep{udandarao2024}. Famous, recent, and English-language releases are shared and described online far more often than others, so directions in CLIP's feature space can separate covers by how familiar or how Western they are, and not only by their design. Training on English image--text pairs weakens such models on content from other cultures and regions \citep{pouget2024}. PC8, which separates English-language pop groups from Spanish-language ballad singers, is likely an example. CLIP also reads text in images: printed words can change what it recognizes in a picture \citep{goh2021}, and spelling occupies its own subspace of the image features \citep{materzynska2022}. Because most covers show the artist's name or the album title, part of the cover signal may come from text rather than imagery. The check in Section~\ref{sec:results}, where adding the covers barely changes the APS coefficient, rules out that the cover signal is mainly artist fame, but it does not rule out language or market effects. PCA compresses the embeddings without using popularity, so the components are the directions in which covers differ most, which need not be the directions that matter most for popularity, and the number of components is a choice. We also report the out-of-sample gain from the cover without a confidence interval, so we cannot say how much of the gain at the upper quantiles could arise by chance.
 
 Finally, the sample is restricted to songs by ranked, comparatively well-known artists, so the results may not hold for songs by less established artists.
 
@@ -329,7 +318,6 @@ Several extensions follow naturally. Nonlinear models, such as neural networks t
 \bibliography{bibliography}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\clearpage
 \appendix
 \section{Variables}\label{app:vars}
 

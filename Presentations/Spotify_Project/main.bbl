@@ -1,4 +1,4 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -88,17 +88,6 @@ Vishaal Udandarao, Ameya Prabhu, Adhiraj Ghosh, Yash Sharma, Philip H.~S. Torr, 
 Ang{\'e}line Pouget, Lucas Beyer, Emanuele Bugliarello, Xiao Wang, Andreas~Peter Steiner, Xiaohua Zhai, and Ibrahim Alabdulmohsin.
 \newblock No filter: Cultural and socioeconomic diversity in contrastive vision-language models.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
-
-\bibitem[Agarwal et~al.(2021)Agarwal, Krueger, Clark, Radford, Kim, and Brundage]{agarwal2021}
-Sandhini Agarwal, Gretchen Krueger, Jack Clark, Alec Radford, Jong~Wook Kim, and Miles Brundage.
-\newblock Evaluating {CLIP}: Towards characterization of broader capabilities and downstream implications.
-\newblock \emph{arXiv preprint arXiv:2108.02818}, 2021.
-
-\bibitem[Wolfe and Caliskan(2022)]{wolfe2022}
-Robert Wolfe and Aylin Caliskan.
-\newblock American == white in multimodal language-and-image {AI}.
-\newblock In \emph{Proceedings of the 2022 AAAI/ACM Conference on AI, Ethics, and Society (AIES)}, 2022.
-\newblock \doi{10.1145/3514094.3534136}.
 
 \bibitem[Materzy{\'n}ska et~al.(2022)Materzy{\'n}ska, Torralba, and Bau]{materzynska2022}
 Joanna Materzy{\'n}ska, Antonio Torralba, and David Bau.

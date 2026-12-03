@@ -1,0 +1,120 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{raj2023}
+\citation{raj2023}
+\citation{yasserh_kaggle}
+\citation{joye2024}
+\citation{radford2021}
+\citation{koenker1978}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{breusch1979}
+\citation{koenker1999}
+\citation{yasserh_kaggle}
+\citation{raj2023}
+\citation{raj2023}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Quantile Regression}{2}{section.2}\protected@file@percent }
+\newlabel{sec:qr}{{2}{2}{Quantile Regression}{section.2}{}}
+\newlabel{eq:check}{{2}{2}{Quantile Regression}{equation.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Measuring fit}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:r1}{{3}{2}{Measuring fit}{equation.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methodology}{2}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{2}{Methodology}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data Preprocessing}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Song data}{2}{subsubsection.3.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.2}Response variable}{2}{subsubsection.3.1.2}\protected@file@percent }
+\citation{raj2023}
+\citation{musicbrainz}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Each Kaggle song is linked to its artist through MusicBrainz to obtain the Artist Popularity Score (APS) and to its album to obtain the cover image. The cover is encoded by CLIP and reduced to 20 principal-component scores. M0 uses only the inputs in the blue region (audio features and APS); M1 uses the blue region plus the orange region (the cover scores).}}{3}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{3}{Each Kaggle song is linked to its artist through MusicBrainz to obtain the Artist Popularity Score (APS) and to its album to obtain the cover image. The cover is encoded by CLIP and reduced to 20 principal-component scores. M0 uses only the inputs in the blue region (audio features and APS); M1 uses the blue region plus the orange region (the cover scores)}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.3}Cleaning}{3}{subsubsection.3.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.4}Artist matching}{3}{subsubsection.3.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.5}Artist Popularity Score}{3}{subsubsection.3.1.5}\protected@file@percent }
+\citation{coverartarchive}
+\citation{raj2023}
+\citation{raj2023}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Construction of the estimation samples.}}{4}{table.caption.2}\protected@file@percent }
+\newlabel{tab:attrition}{{1}{4}{Construction of the estimation samples}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.6}Album covers}{4}{subsubsection.3.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.7}Estimation samples}{4}{subsubsection.3.1.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Model}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}Choice of predictors and model selection}{4}{subsubsection.3.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}Baseline model (M0)}{4}{subsubsection.3.2.2}\protected@file@percent }
+\newlabel{eq:m0}{{5}{4}{Baseline model (M0)}{equation.3.5}{}}
+\citation{radford2021}
+\citation{goh2021}
+\citation{hentschel2022}
+\citation{parente2016}
+\citation{holm1979}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.3}Adding album covers (M1)}{5}{subsubsection.3.2.3}\protected@file@percent }
+\newlabel{eq:m1}{{6}{5}{Adding album covers (M1)}{equation.3.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.4}Inference}{5}{subsubsection.3.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.5}Out-of-sample evaluation}{5}{subsubsection.3.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results and Discussion}{5}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{5}{Results and Discussion}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Audio features and artist popularity (M0)}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces M0 quantile-regression coefficients (popularity points per +1 SD of the predictor). $n$ = 6,181 songs, 1,690 artists. Artist-clustered significance: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}}{6}{table.caption.3}\protected@file@percent }
+\newlabel{tab:m0}{{2}{6}{M0 quantile-regression coefficients (popularity points per +1 SD of the predictor). $n$ = 6,181 songs, 1,690 artists. Artist-clustered significance: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$}{table.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces M0 coefficients across quantiles with 95\% artist-clustered confidence intervals (black), compared with the OLS estimate and its 95\% interval (red). The APS panel is outlined.}}{6}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:m0}{{2}{6}{M0 coefficients across quantiles with 95\% artist-clustered confidence intervals (black), compared with the OLS estimate and its 95\% interval (red). The APS panel is outlined}{figure.caption.4}{}}
+\citation{raj2023}
+\citation{raj2023}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Fitted popularity quantiles against the Artist Popularity Score, with audio features held at their mean (gray: individual songs). The lines fan out: APS raises the upper quantiles but leaves the 10th percentile almost flat.}}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:aps}{{3}{7}{Fitted popularity quantiles against the Artist Popularity Score, with audio features held at their mean (gray: individual songs). The lines fan out: APS raises the upper quantiles but leaves the 10th percentile almost flat}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Album covers (M1)}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Out-of-sample pseudo-$R^2$ by number of CLIP cover components $k$ ($k = 0$ is M0, dashed line the main model with $k = 20$). Covers help most at the upper quantiles; at $\tau \le 0.25$ adding components only adds noise, and by $k = 50$ the fit falls again at every quantile, a sign of overfitting.}}{8}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:k}{{4}{8}{Out-of-sample pseudo-$R^2$ by number of CLIP cover components $k$ ($k = 0$ is M0, dashed line the main model with $k = 20$). Covers help most at the upper quantiles; at $\tau \le 0.25$ adding components only adds noise, and by $k = 50$ the fit falls again at every quantile, a sign of overfitting}{figure.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Does the album cover add information? M0 (audio + APS) vs.\ M1 (audio + APS + 20 CLIP cover PCs) on the same songs and artist-grouped folds.}}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:m1}{{3}{8}{Does the album cover add information? M0 (audio + APS) vs.\ M1 (audio + APS + 20 CLIP cover PCs) on the same songs and artist-grouped folds}{table.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces M1 coefficients of all 20 cover components (popularity points per +1 SD of the component score). Significance uses artist-clustered $p$-values with Holm correction across the 20 components at each $\tau $: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}}{9}{table.caption.8}\protected@file@percent }
+\newlabel{tab:pcs}{{4}{9}{M1 coefficients of all 20 cover components (popularity points per +1 SD of the component score). Significance uses artist-clustered $p$-values with Holm correction across the 20 components at each $\tau $: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion and Future Work}{9}{section.5}\protected@file@percent }
+\newlabel{sec:conclusion}{{5}{9}{Conclusion and Future Work}{section.5}{}}
+\citation{radford2021}
+\citation{udandarao2024}
+\citation{pouget2024}
+\citation{agarwal2021,wolfe2022}
+\citation{goh2021}
+\citation{materzynska2022}
+\citation{materzynska2022}
+\bibstyle{unsrtnat}
+\bibdata{bibliography}
+\bibcite{raj2023}{{1}{2023}{{Raj et~al.}}{{Raj, Wadhvani, Rasool, and Gupta}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Limitations}{10}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:limits}{{5.1}{10}{Limitations}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Future work}{10}{subsection.5.2}\protected@file@percent }
+\bibcite{yasserh_kaggle}{{2}{2022}{{M Yasser H}}{{}}}
+\bibcite{joye2024}{{3}{2024}{{Joye et~al.}}{{}}}
+\bibcite{radford2021}{{4}{2021}{{Radford et~al.}}{{Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever}}}
+\bibcite{koenker1978}{{5}{1978}{{Koenker and Bassett}}{{}}}
+\bibcite{breusch1979}{{6}{1979}{{Breusch and Pagan}}{{}}}
+\bibcite{koenker1999}{{7}{1999}{{Koenker and Machado}}{{}}}
+\bibcite{musicbrainz}{{8}{2026}{{MetaBrainz Foundation}}{{}}}
+\bibcite{coverartarchive}{{9}{2026}{{MetaBrainz Foundation and Internet Archive}}{{}}}
+\bibcite{goh2021}{{10}{2021}{{Goh et~al.}}{{Goh, Cammarata, Voss, Carter, Petrov, Schubert, Radford, and Olah}}}
+\bibcite{hentschel2022}{{11}{2022}{{Hentschel et~al.}}{{Hentschel, Kobs, and Hotho}}}
+\bibcite{parente2016}{{12}{2016}{{Parente and Santos~Silva}}{{}}}
+\bibcite{holm1979}{{13}{1979}{{Holm}}{{}}}
+\bibcite{udandarao2024}{{14}{2024}{{Udandarao et~al.}}{{Udandarao, Prabhu, Ghosh, Sharma, Torr, Bibi, Albanie, and Bethge}}}
+\bibcite{pouget2024}{{15}{2024}{{Pouget et~al.}}{{Pouget, Beyer, Bugliarello, Wang, Steiner, Zhai, and Alabdulmohsin}}}
+\bibcite{agarwal2021}{{16}{2021}{{Agarwal et~al.}}{{Agarwal, Krueger, Clark, Radford, Kim, and Brundage}}}
+\bibcite{wolfe2022}{{17}{2022}{{Wolfe and Caliskan}}{{}}}
+\bibcite{materzynska2022}{{18}{2022}{{Materzy{\'n}ska et~al.}}{{Materzy{\'n}ska, Torralba, and Bau}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Variables}{12}{appendix.A}\protected@file@percent }
+\newlabel{app:vars}{{A}{12}{Variables}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Variables in the models. Audio-feature definitions follow Spotify's documentation.}}{12}{table.caption.10}\protected@file@percent }
+\newlabel{tab:vars}{{5}{12}{Variables in the models. Audio-feature definitions follow Spotify's documentation}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Summary statistics, M0 sample ($n$ = 6,181), original units.}}{12}{table.caption.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional results}{13}{appendix.B}\protected@file@percent }
+\newlabel{app:extra}{{B}{13}{Additional results}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Slope-equality tests, $H_0: \beta _j(0.90) = \beta _j(0.10)$, artist-clustered Wald tests with Holm correction across the eleven slopes.}}{13}{table.caption.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Predicted popularity quantiles for a song with average audio features, by the artist's APS.}}{13}{table.caption.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {C}Extreme covers of the main cover components}{13}{appendix.C}\protected@file@percent }
+\newlabel{app:covers}{{C}{13}{Extreme covers of the main cover components}{appendix.C}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Covers with the highest (top row of each panel) and lowest (bottom row) scores on cover components PC2 (upper panel) and PC1 (lower panel).}}{14}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:covers}{{5}{14}{Covers with the highest (top row of each panel) and lowest (bottom row) scores on cover components PC2 (upper panel) and PC1 (lower panel)}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Covers with the highest (top) and lowest (bottom) scores on cover component PC8.}}{14}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:pc8}{{6}{14}{Covers with the highest (top) and lowest (bottom) scores on cover component PC8}{figure.caption.15}{}}
+\gdef \@abspage@last{14}

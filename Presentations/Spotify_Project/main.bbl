@@ -1,0 +1,109 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Raj et~al.(2023)Raj, Wadhvani, Rasool, and Gupta]{raj2023}
+Rishita Raj, Rajesh Wadhvani, Akhtar Rasool, and Muktesh Gupta.
+\newblock Quantile regression approach in analysis of factors affecting song popularity.
+\newblock In \emph{2023 Third International Conference on Secure Cyber Computing and Communication (ICSCCC)}, pages 61--66. IEEE, 2023.
+\newblock \doi{10.1109/ICSCCC58608.2023.10176824}.
+
+\bibitem[{M Yasser H}(2022)]{yasserh_kaggle}
+{M Yasser H}.
+\newblock Song popularity dataset.
+\newblock Kaggle, 2022.
+\newblock URL \url{https://www.kaggle.com/datasets/yasserh/song-popularity-dataset}.
+\newblock Accessed October 2026.
+
+\bibitem[Joye et~al.(2024)]{joye2024}
+Yannick Joye et~al.
+\newblock Set that record straight! cardinal line orientations in music album artwork boost market performance and music consumption.
+\newblock \emph{Psychology \& Marketing}, 2024.
+\newblock \doi{10.1002/mar.21959}.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever]{radford2021}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever.
+\newblock Learning transferable visual models from natural language supervision.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning (ICML)}, 2021.
+
+\bibitem[Koenker and Bassett(1978)]{koenker1978}
+Roger Koenker and Gilbert Bassett.
+\newblock Regression quantiles.
+\newblock \emph{Econometrica}, 46\penalty0 (1):\penalty0 33--50, 1978.
+
+\bibitem[Breusch and Pagan(1979)]{breusch1979}
+Trevor~S. Breusch and Adrian~R. Pagan.
+\newblock A simple test for heteroscedasticity and random coefficient variation.
+\newblock \emph{Econometrica}, 47\penalty0 (5):\penalty0 1287--1294, 1979.
+
+\bibitem[Koenker and Machado(1999)]{koenker1999}
+Roger Koenker and Jos{\'e} A.~F. Machado.
+\newblock Goodness of fit and related inference processes for quantile regression.
+\newblock \emph{Journal of the American Statistical Association}, 94\penalty0 (448):\penalty0 1296--1310, 1999.
+
+\bibitem[{MetaBrainz Foundation}(2026)]{musicbrainz}
+{MetaBrainz Foundation}.
+\newblock {MusicBrainz}: The open music encyclopedia.
+\newblock \url{https://musicbrainz.org}, 2026.
+\newblock Accessed November 2026.
+
+\bibitem[{MetaBrainz Foundation and Internet Archive}(2026)]{coverartarchive}
+{MetaBrainz Foundation and Internet Archive}.
+\newblock Cover art archive.
+\newblock \url{https://coverartarchive.org}, 2026.
+\newblock Accessed November 2026.
+
+\bibitem[Goh et~al.(2021)Goh, Cammarata, Voss, Carter, Petrov, Schubert, Radford, and Olah]{goh2021}
+Gabriel Goh, Nick Cammarata, Chelsea Voss, Shan Carter, Michael Petrov, Ludwig Schubert, Alec Radford, and Chris Olah.
+\newblock Multimodal neurons in artificial neural networks.
+\newblock \emph{Distill}, 2021.
+\newblock \doi{10.23915/distill.00030}.
+\newblock URL \url{https://distill.pub/2021/multimodal-neurons/}.
+
+\bibitem[Hentschel et~al.(2022)Hentschel, Kobs, and Hotho]{hentschel2022}
+Simon Hentschel, Konstantin Kobs, and Andreas Hotho.
+\newblock {CLIP} knows image aesthetics.
+\newblock \emph{Frontiers in Artificial Intelligence}, 5:\penalty0 976235, 2022.
+\newblock \doi{10.3389/frai.2022.976235}.
+
+\bibitem[Parente and Santos~Silva(2016)]{parente2016}
+Paulo M. D.~C. Parente and J.~M.~C. Santos~Silva.
+\newblock Quantile regression with clustered data.
+\newblock \emph{Journal of Econometric Methods}, 5\penalty0 (1):\penalty0 1--15, 2016.
+
+\bibitem[Holm(1979)]{holm1979}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
+
+\bibitem[Udandarao et~al.(2024)Udandarao, Prabhu, Ghosh, Sharma, Torr, Bibi, Albanie, and Bethge]{udandarao2024}
+Vishaal Udandarao, Ameya Prabhu, Adhiraj Ghosh, Yash Sharma, Philip H.~S. Torr, Adel Bibi, Samuel Albanie, and Matthias Bethge.
+\newblock No ``zero-shot'' without exponential data: Pretraining concept frequency determines multimodal model performance.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Pouget et~al.(2024)Pouget, Beyer, Bugliarello, Wang, Steiner, Zhai, and Alabdulmohsin]{pouget2024}
+Ang{\'e}line Pouget, Lucas Beyer, Emanuele Bugliarello, Xiao Wang, Andreas~Peter Steiner, Xiaohua Zhai, and Ibrahim Alabdulmohsin.
+\newblock No filter: Cultural and socioeconomic diversity in contrastive vision-language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Krueger, Clark, Radford, Kim, and Brundage]{agarwal2021}
+Sandhini Agarwal, Gretchen Krueger, Jack Clark, Alec Radford, Jong~Wook Kim, and Miles Brundage.
+\newblock Evaluating {CLIP}: Towards characterization of broader capabilities and downstream implications.
+\newblock \emph{arXiv preprint arXiv:2108.02818}, 2021.
+
+\bibitem[Wolfe and Caliskan(2022)]{wolfe2022}
+Robert Wolfe and Aylin Caliskan.
+\newblock American == white in multimodal language-and-image {AI}.
+\newblock In \emph{Proceedings of the 2022 AAAI/ACM Conference on AI, Ethics, and Society (AIES)}, 2022.
+\newblock \doi{10.1145/3514094.3534136}.
+
+\bibitem[Materzy{\'n}ska et~al.(2022)Materzy{\'n}ska, Torralba, and Bau]{materzynska2022}
+Joanna Materzy{\'n}ska, Antonio Torralba, and David Bau.
+\newblock Disentangling visual and written concepts in {CLIP}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 16410--16419, 2022.
+\newblock \doi{10.1109/CVPR52688.2022.01592}.
+
+\end{thebibliography}

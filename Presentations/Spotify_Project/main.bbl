@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -49,6 +49,12 @@ Roger Koenker and Jos{\'e} A.~F. Machado.
 \newblock {MusicBrainz}: The open music encyclopedia.
 \newblock \url{https://musicbrainz.org}, 2026.
 \newblock Accessed November 2026.
+
+\bibitem[Dawes(1979)]{dawes1979}
+Robyn~M. Dawes.
+\newblock The robust beauty of improper linear models in decision making.
+\newblock \emph{American Psychologist}, 34\penalty0 (7):\penalty0 571--582, 1979.
+\newblock \doi{10.1037/0003-066X.34.7.571}.
 
 \bibitem[{MetaBrainz Foundation and Internet Archive}(2026)]{coverartarchive}
 {MetaBrainz Foundation and Internet Archive}.

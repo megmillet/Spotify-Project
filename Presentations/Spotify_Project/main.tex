@@ -13,6 +13,8 @@
 \usepackage[numbers,square,sort&compress]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{indentfirst}
+
 \definecolor{linkblue}{RGB}{0,51,153}
 \hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
   pdftitle={Judging a Song by Its Album Cover: Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art},
@@ -115,13 +117,13 @@ Table~\ref{tab:attrition} lists every step that removes songs. Of the 18,835 row
 Each song was matched to an artist by searching for its title on MusicBrainz \citep{musicbrainz}, an open music database, and selecting the candidate recording whose track duration matched the dataset's duration exactly or, failing that, most closely, preferring artists already known from the ranking list. Of the 18,835 raw rows, 16,012 were matched. The rest had no search result (1,562), no title or duration match (1,227), remained ambiguous (32), or had an unsearchable title (2). For songs credited to several artists, the artist score belongs to the primary artist where that artist is ranked (93\% of the estimation sample) and otherwise to a featured artist.
 
 \subsubsection{Artist Popularity Score}
-% TODO: name and cite the source of the artist streaming ranking, justify why 0.5 is chosen for both
+% TODO: name and cite the source of the artist streaming ranking.
 
 For about 3,000 ranked artists we have lifetime Spotify streams $S$ and current daily streams $D$. Both are heavily skewed, so each is converted to a percentile rank of $\log(1+\cdot)$ among the ranked artists, and the two are averaged:
 \begin{equation}
   \text{APS} = 0.5\,P_{\text{lifetime}} + 0.5\,P_{\text{daily}} \in [0, 100]
 \end{equation}
-APS therefore combines long-run fame and current momentum. Songs are linked to the ranking on artist name \emph{and} lifetime streams, because some names (e.g.\ ``Eve'') belong to more than one ranked artist. Only songs whose artist is ranked receive an APS. This is the largest reduction in the sample (Table~\ref{tab:attrition}), and it means the estimation sample consists of songs by comparatively well-known artists. Results should not be generalized to all songs.
+APS therefore combines long-run fame and current momentum. The equal weights are deliberate, as we have no basis for judging which of the two matters more, and equal weights are a robust default when weights cannot be estimated reliably \citep{dawes1979}. The two percentiles are also closely related, with a correlation of 0.75 among the ranked artists and 0.89 across the songs in our sample. To check that our results do not depend on this choice, we refit M0 with weights of 0, 0.25, 0.75, and 1 on the lifetime percentile (Table~\ref{tab:apsw}, Appendix~\ref{app:extra}). From $\tau = 0.25$ upward the APS coefficient changes by at most 0.3 points and remains significant at $p < 0.001$, at $\tau = 0.10$ it remains small and not significant, and the in-sample pseudo-$R^2$ changes by at most 0.003. Songs are linked to the ranking on artist name \emph{and} lifetime streams, because some names (e.g.\ ``Eve'') belong to more than one ranked artist. Only songs whose artist is ranked receive an APS. This is the largest reduction in the sample (Table~\ref{tab:attrition}), and it means the estimation sample consists of songs by comparatively well-known artists. Therefore, results should not be generalized to all songs.
 
 \subsubsection{Album covers}
 
@@ -409,6 +411,23 @@ APS (percentile among artists) & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau
 73.4 (50th) & 22.3 & 45.8 & 61.2 & 70.4 & 76.9 \\
 89.6 (75th) & 22.6 & 47.0 & 63.0 & 72.0 & 78.6 \\
 97.3 (90th) & 22.8 & 47.6 & 63.8 & 72.8 & 79.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Sensitivity of the APS coefficient in M0 to the weight $w$ on the lifetime percentile, $\text{APS}_w = w\,P_{\text{lifetime}} + (1-w)\,P_{\text{daily}}$. Entries are coefficients (popularity points per +1 SD of $\text{APS}_w$) with artist-clustered standard errors in parentheses; $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\label{tab:apsw}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$w$ & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+\midrule
+0 (daily only) & $0.87$ (0.77) & $1.92^{***}$ (0.54) & $2.70^{***}$ (0.36) & $2.64^{***}$ (0.23) & $2.76^{***}$ (0.24) \\
+0.25 & $0.80$ (0.66) & $2.03^{***}$ (0.53) & $2.92^{***}$ (0.34) & $2.79^{***}$ (0.22) & $2.85^{***}$ (0.26) \\
+0.50 (main model) & $0.63$ (0.66) & $2.08^{***}$ (0.51) & $2.98^{***}$ (0.34) & $2.89^{***}$ (0.22) & $2.85^{***}$ (0.28) \\
+0.75 & $0.54$ (0.77) & $2.14^{***}$ (0.51) & $3.02^{***}$ (0.34) & $2.99^{***}$ (0.23) & $2.99^{***}$ (0.29) \\
+1 (lifetime only) & $0.38$ (0.80) & $2.12^{***}$ (0.51) & $3.08^{***}$ (0.34) & $3.00^{***}$ (0.24) & $2.95^{***}$ (0.29) \\
 \bottomrule
 \end{tabular}
 \end{table}

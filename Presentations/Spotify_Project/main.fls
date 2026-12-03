@@ -330,12 +330,12 @@ INPUT ./Images/pipeline.pdf
 INPUT ./Images/pipeline.pdf
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-t1.tfm
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/ntx-Italic-tlf-t1.tfm
-INPUT c:/texlive/2024/texmf-dist/fonts/vf/public/newtx/ntxmi.vf
-INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/NewTXMI.tfm
-INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/stxscr.tfm
 INPUT c:/texlive/2024/texmf-dist/fonts/vf/public/newtx/ntxsy.vf
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/txsys.tfm
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/txex-bar.tfm
+INPUT c:/texlive/2024/texmf-dist/fonts/vf/public/newtx/ntxmi.vf
+INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/NewTXMI.tfm
+INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/stxscr.tfm
 INPUT c:/texlive/2024/texmf-dist/fonts/vf/public/newtx/ntx-Bold-tlf-ot1.vf
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/txbmiaX.tfm
 INPUT c:/texlive/2024/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1r.tfm

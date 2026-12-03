@@ -60,7 +60,7 @@ Section~\ref{sec:qr} reviews quantile regression. Section~\ref{sec:method} descr
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Quantile Regression}\label{sec:qr}
 
-Ordinary least squares (OLS) models the conditional mean $E(Y\mid \mathbf{x}) = \mathbf{x}^\top\boldsymbol\beta$ and gives one slope per predictor. Quantile regression \citep{koenker1978} instead models the conditional $\tau$-th quantile,
+Ordinary least squares (OLS) models the conditional mean $\mathbb{E}(Y\mid \mathbf{x}) = \mathbf{x}^\top\boldsymbol\beta$ and gives one slope per predictor. Quantile regression \citep{koenker1978} instead models the conditional $\tau$-th quantile,
 \begin{equation}
   Q_\tau(Y \mid \mathbf{x}) = \inf\{\,y : F_{Y\mid\mathbf{x}}(y) \ge \tau\,\} = \mathbf{x}^\top \boldsymbol\beta(\tau) \qquad 0 < \tau < 1
 \end{equation}
@@ -100,7 +100,7 @@ We use the Kaggle \emph{Song Popularity Dataset} by M.~Yasser~H. \citep{yasserh_
 
 \subsubsection{Response variable}
 
-The response $Y_i$ is the Spotify popularity index of song $i$, an integer from 0 to 100 that Spotify computes mainly from how many times a track has been played and how recent those plays are. A higher value means a more popular song. It is a relative score, not a count of streams, and the dataset records it at a single point in time. In the estimation sample the mean is 55.0 and the median 60, and the distribution is skewed to the left, with a cluster of songs at or near zero.
+The response $Y_i$ is the Spotify popularity index of song $i$, an integer from 0 to 100 that Spotify computes mainly from how many times a track has been played and how recent those plays are. A higher value means a more popular song. It is a relative score, not a count of streams, and the dataset records it at a single point in time. In the estimation sample the mean is 55 and the median 60, and the distribution is skewed to the left, with a cluster of songs at or near zero.
 
 The lower end of the distribution is small. Of the 6,181 songs, 61 (1.0\%) have a popularity of 0, 312 (5.0\%) have a popularity of 10 or less, and 646 (10.5\%) are at or below the sample's 10th percentile of 22. These songs come from 254 different artists, and their mean APS (65.9) is almost the same as that of the other songs (65.5), so the lower end does not consist of songs by unknown artists. We do not fit a separate model to these songs. Every quantile model, including $\tau = 0.10$, is estimated on all 6,181 songs: the check loss \eqref{eq:check} places the fitted $\tau$-quantile so that about a fraction $\tau$ of the songs lie below it, and all songs contribute to the fit.
 
@@ -108,14 +108,14 @@ The response is the same in every model: M0 and M1 predict the same $Y_i$ for th
 
 \subsubsection{Cleaning}
 
-Table~\ref{tab:attrition} lists every step that removes songs. Of the 18,835 rows, 3,909 (20.8\%) are exact duplicates of another row. \citet{raj2023} report results on all 18,835 rows, so these songs were counted two or more times, which understates standard errors. We keep one copy of each. We also remove two songs with a tempo of zero, which is a failed measurement. Duration and loudness have long tails, so both are clipped (winsorized) at their 0.5th and 99.5th percentiles to limit the leverage of a few extreme songs. Finally, all predictors are z-scored within the estimation sample, so every coefficient is in \emph{popularity points per one standard deviation} and effects can be compared directly.
+Table~\ref{tab:attrition} lists every step that removes songs. Of the 18,835 rows, 3,909 (20.8\%) are exact duplicates of another row. \citet{raj2023} report results on all 18,835 rows, so these songs were counted two or more times, which understates standard errors. We keep one copy of each. We also remove two songs with a tempo of zero, which is a failed measurement. Duration and loudness have long tails, so both are clipped (winsorized) at their 0.5th and 99.5th percentiles to limit the leverage of a few extreme songs. Finally, all predictors are z-scored within the estimation sample, so every coefficient is in popularity points per one standard deviation and effects can be compared directly.
 
 \subsubsection{Artist matching}
 
 Each song was matched to an artist by searching for its title on MusicBrainz \citep{musicbrainz}, an open music database, and selecting the candidate recording whose track duration matched the dataset's duration exactly or, failing that, most closely, preferring artists already known from the ranking list. Of the 18,835 raw rows, 16,012 were matched. The rest had no search result (1,562), no title or duration match (1,227), remained ambiguous (32), or had an unsearchable title (2). For songs credited to several artists, the artist score belongs to the primary artist where that artist is ranked (93\% of the estimation sample) and otherwise to a featured artist.
 
 \subsubsection{Artist Popularity Score}
-% TODO: name and cite the source of the artist streaming ranking.
+% TODO: name and cite the source of the artist streaming ranking, justify why 0.5 is chosen for both
 
 For about 3,000 ranked artists we have lifetime Spotify streams $S$ and current daily streams $D$. Both are heavily skewed, so each is converted to a percentile rank of $\log(1+\cdot)$ among the ranked artists, and the two are averaged:
 \begin{equation}

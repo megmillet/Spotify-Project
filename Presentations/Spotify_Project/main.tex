@@ -13,6 +13,8 @@
 \usepackage[numbers,square,sort&compress]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{indentfirst}
+
 \definecolor{linkblue}{RGB}{0,51,153}
 \hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
   pdftitle={Judging a Song by Its Album Cover: Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art},
@@ -38,7 +40,7 @@
 % 10 page requirement! Throw extra in the appendix. Keep only the most influential results.
 
 \begin{abstract}
-We study what makes a song popular on Spotify using quantile regression, which estimates how predictors relate to the low, middle, and high end of the popularity distribution instead of only its mean. Starting from the Kaggle song-popularity dataset analyzed by \citet{raj2023}, we remove 3,909 exact duplicate rows that the original analysis kept, attach each song to its artist, and add an Artist Popularity Score (APS) built from lifetime and daily streaming counts. With artist-clustered inference, artist popularity is the most consistent predictor: a song whose artist's APS is one standard deviation higher has a median popularity about 3 points higher, and this association is significantly stronger at the 90th percentile than at the 10th. Audio features matter less and mostly at the middle and top of the distribution. We then turn the problem into an imaging one: each song's album cover is retrieved from MusicBrainz and the Cover Art Archive, encoded with the pretrained CLIP image model, and compressed with principal component analysis. Adding these cover features improves out-of-sample prediction for the upper quantiles ($\tau = 0.75$ and $0.90$) but not for the lower ones, and the improvement is not explained by artist fame. All models explain only a small share of the variation in popularity, which we discuss as a substantive result rather than a defect.
+We study what makes a song popular on Spotify using quantile regression, which relates predictors to the low, middle, and high end of the popularity distribution rather than only its mean. Extending \citet{raj2023}, we add an Artist Popularity Score (APS) and features of each song's album cover, encoded with the pretrained CLIP image model. Artist popularity is the strongest predictor: for a song with average audio features, the predicted median popularity is 63.8 for an artist at the 90th percentile of APS and 55.7 for one at the 10th, while the predicted 10th percentile hardly differs. Audio features matter less, and none of their slopes differs significantly across quantiles. Album covers improve out-of-sample prediction of the 75th and 90th percentiles by 16--19\%, are not a proxy for artist fame, and associate minimalist designs with higher popularity than artist portraits. All models explain only a small share of the variation, and nothing in the data predicts how low a song's popularity can fall.
 
 \medskip
 \noindent\textbf{Keywords:} quantile regression; song popularity; Spotify; artist popularity; album cover art; CLIP; image embeddings

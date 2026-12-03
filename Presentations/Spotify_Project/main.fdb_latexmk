@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1796267124.26639 "main.aux" "main.bbl" "main" 1796267132.36597 0
+["bibtex main"] 1796267124.26639 "main.aux" "main.bbl" "main" 1796267555.12412 0
   "./bibliography.bib" 1796266892 5892 6700fe8b2971ace102da60ecca070bd2 ""
   "c:/texlive/2024/texmf-dist/bibtex/bst/natbib/unsrtnat.bst" 1717942925 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
-  "main.aux" 1796267130 13080 9496adc0d712faa9976f0cccad5f3c30 "pdflatex"
+  "main.aux" 1796267552 13080 9496adc0d712faa9976f0cccad5f3c30 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796267125.19714 "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/main.tex" "main.pdf" "main" 1796267132.36809 0
+["pdflatex"] 1796267547.60682 "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/main.tex" "main.pdf" "main" 1796267555.12734 0
   "Images/aps_quantile_lines.png" 1796116700 295522 e4e20bf95b0b69b2bc3159f30f14bb24 ""
   "Images/extremes_z_pc1.jpg" 1796116700 357938 e660e129b94124b7c74e9e6dbe10f705 ""
   "Images/extremes_z_pc2.jpg" 1796116700 289355 426e717e68231937acd401aada0be52e ""
@@ -15,7 +15,7 @@
   "Images/k_sensitivity.png" 1796116700 117522 9d5fe4d7e0d4b2ef1f70fb56a1f6549d ""
   "Images/model_coefficients_by_quantile.png" 1796116702 303784 35afb3c693e6f4eba86116595308d181 ""
   "Images/pipeline.pdf" 1796116700 80540 8df1666c09118d59644c7a24cdd8bd3a ""
-  "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/main.tex" 1796267115 43710 aadda71c10347bbc783d4750f9d0e7c8 ""
+  "c:/Users/kiwib/Documents/GitHub/Spotify-Project/Presentations/Spotify_Project/main.tex" 1796267546 43349 20a2f8824a1bd301a5bcedce57631965 ""
   "c:/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1717942949 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "c:/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1717942949 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "c:/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1717944069 3124 3813fd4c981d99822890a2861b0d274c ""
@@ -188,10 +188,10 @@
   "c:/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1717945248 5528846 47cdb80fb017a8505c1f8b75ba228bf0 ""
   "c:/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1717945768 8238541 8bb5dd1c6991a8385725e42a2fb07b2a ""
   "c:/texlive/2024/texmf.cnf" 1717945200 713 e69b156964470283e0530f5060668171 ""
-  "main.aux" 1796267130 13080 9496adc0d712faa9976f0cccad5f3c30 "pdflatex"
+  "main.aux" 1796267552 13080 9496adc0d712faa9976f0cccad5f3c30 "pdflatex"
   "main.bbl" 1796267125 5961 1e238ca3a32cd80ec2aff8b9a995aff6 "bibtex main"
-  "main.out" 1796267130 4185 588252dc2045d790659bd16efa60bcde "pdflatex"
-  "main.tex" 1796267115 43710 aadda71c10347bbc783d4750f9d0e7c8 ""
+  "main.out" 1796267552 4185 588252dc2045d790659bd16efa60bcde "pdflatex"
+  "main.tex" 1796267546 43349 20a2f8824a1bd301a5bcedce57631965 ""
   (generated)
   "main.aux"
   "main.log"

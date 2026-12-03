@@ -1,0 +1,444 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,51,153}
+\hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
+  pdftitle={Judging a Song by Its Album Cover: Predicting Spotify Popularity from Audio Features, Artist Popularity, and Cover Art},
+  pdfauthor={Megan Millet, Gbenga Solomon, Carson Vrba, Priscilla Yinzime}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape Judging a Song by Its Album Cover}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\title{Judging a Song by Its Album Cover:\\ Audio Features, Artist Popularity, and Cover Art\\ Across the Spotify Popularity Distribution}
+\author{Megan Millet\thanks{Department of Applied Mathematics, Illinois Institute of Technology, Chicago, IL, USA.}
+   \and Gbenga Solomon\footnotemark[1]
+   \and Carson Vrba\footnotemark[1]
+   \and Priscilla Yinzime\footnotemark[1]}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% 10 page requirement! Throw extra in the appendix
+
+\begin{abstract}
+We study what makes a song popular on Spotify using quantile regression, which estimates how predictors relate to the low, middle, and high end of the popularity distribution instead of only its mean. Starting from the Kaggle song-popularity dataset analyzed by \citet{raj2023}, we remove 3,909 exact duplicate rows that the original analysis kept, attach each song to its artist, and add an Artist Popularity Score (APS) built from lifetime and daily streaming counts. With artist-clustered inference, artist popularity is the most consistent predictor: a song whose artist's APS is one standard deviation higher has a median popularity about 3 points higher, and this association is significantly stronger at the 90th percentile than at the 10th. Audio features matter less and mostly at the middle and top of the distribution. We then turn the problem into an imaging one: each song's album cover is retrieved from MusicBrainz and the Cover Art Archive, encoded with the pretrained CLIP image model, and compressed with principal component analysis. Adding these cover features improves out-of-sample prediction for the upper quantiles ($\tau = 0.75$ and $0.90$) but not for the lower ones, and the improvement is not explained by artist fame. All models explain only a small share of the variation in popularity, which we discuss as a substantive result rather than a defect.
+
+\medskip
+\noindent\textbf{Keywords:} quantile regression; song popularity; Spotify; artist popularity; album cover art; CLIP; image embeddings
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+Streaming has made song popularity measurable at scale: Spotify assigns every track a popularity index from 0 to 100, driven mainly by how much, and how recently, it is played. A natural question is which characteristics of a song are associated with that index. Most studies answer it with mean regression or classification, which describes the \emph{average} song. Popularity, however, is strongly skewed, and the factors that separate a hit from an average song need not be the ones that separate an average song from a flop.
+
+\citet{raj2023} addressed this with quantile regression on a public Kaggle dataset of 18,835 songs \citep{yasserh_kaggle}, regressing popularity on ten Spotify audio features at five quantiles. Our project starts from that study and extends it in three directions.
+
+First, we clean the data: about 21\% of the rows are exact duplicates, and songs by the same artist are not independent observations, so we use standard errors that allow for this. Second, audio features say nothing about who performs a song. We therefore match songs to artists and add an Artist Popularity Score (APS), which lets us ask how much of a song's popularity reflects its artist rather than its sound. Third, we treat album covers as images. The design of album artwork has been linked to chart performance \citep{joye2024}, so the cover may carry information about popularity that the audio features miss. We encode each song's cover with a pretrained vision model, CLIP \citep{radford2021}, and test whether it explains popularity beyond the audio features and the artist.
+
+Our aim is to describe and predict the popularity distribution, not to estimate causal effects. All coefficients are therefore conditional associations: they compare songs that differ in one characteristic and are alike in the others, and they do not say what would happen if a song's sound, artist, or cover were changed.
+
+Section~\ref{sec:qr} reviews quantile regression. Section~\ref{sec:method} describes the data preparation and the models. Section~\ref{sec:results} presents the results and Section~\ref{sec:conclusion} concludes. Additional tables and checks are in the appendix.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quantile Regression}\label{sec:qr}
+
+Ordinary least squares (OLS) models the conditional mean $E(Y\mid \mathbf{x}) = \mathbf{x}^\top\boldsymbol\beta$ and gives one slope per predictor. Quantile regression \citep{koenker1978} instead models the conditional $\tau$-th quantile,
+\begin{equation}
+  Q_\tau(Y \mid \mathbf{x}) = \inf\{\,y : F_{Y\mid\mathbf{x}}(y) \ge \tau\,\} = \mathbf{x}^\top \boldsymbol\beta(\tau) \qquad 0 < \tau < 1
+\end{equation}
+so each predictor has a separate slope $\beta_j(\tau)$ at every quantile. The coefficients minimize the asymmetric absolute (``check'' or ``pinball'') loss
+\begin{equation}\label{eq:check}
+  \hat{\boldsymbol\beta}(\tau) = \arg\min_{\boldsymbol\beta} \sum_{i=1}^{n} \rho_\tau\!\left(Y_i - \mathbf{x}_i^\top\boldsymbol\beta\right)
+  \qquad \rho_\tau(u) = u\,\bigl(\tau - \mathbf{1}\{u < 0\}\bigr)
+\end{equation}
+which weights under-predictions by $\tau$ and over-predictions by $1-\tau$. At $\tau = 0.5$ this is median (least absolute deviation) regression. The slope $\beta_j(\tau)$ is the change in the $\tau$-th quantile of popularity associated with a one-unit change in $x_j$, holding the other predictors fixed.
+
+Quantile regression suits this problem for three reasons. First, it describes the whole popularity distribution: a predictor can matter for hits ($\tau = 0.90$) and not for flops ($\tau = 0.10$). Second, it needs no assumption of constant error variance or normal errors. A Breusch--Pagan test \citep{breusch1979} on the OLS version of our model rejects constant variance ($\text{LM} = 39.8$, $p < 0.001$), so a single OLS slope can hide differences across the distribution. Third, it is robust to outlying values of the outcome.
+
+\subsection{Measuring fit}
+
+The analogue of $R^2$ is the pseudo-$R^2$ of \citet{koenker1999},
+\begin{equation}\label{eq:r1}
+  R^1(\tau) = 1 - \frac{\sum_i \rho_\tau\bigl(Y_i - \hat q_\tau(\mathbf{x}_i)\bigr)}{\sum_i \rho_\tau\bigl(Y_i - \hat q_{\tau,0}\bigr)}
+\end{equation}
+which compares the check loss of the model with that of an intercept-only model whose prediction $\hat q_{\tau,0}$ is the unconditional $\tau$-quantile. The superscript 1 refers to the absolute-value ($L_1$) loss that quantile regression minimizes; we call $R^1$ the pseudo-$R^2$ throughout. A value of 0.05 means the model's check loss is 5\% lower than that of predicting the same quantile for every song. In-sample, $0 \le R^1 \le 1$, because the model can always reproduce the intercept-only fit. Out of sample, with $\hat q_{\tau,0}$ taken from the training data, $R^1$ can be negative. That happens when the slopes learned on the training data predict new data worse than a single number, just as an out-of-sample $R^2$ can in OLS.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Methodology}\label{sec:method}
+
+\subsection{Data Preprocessing}
+
+Figure~\ref{fig:pipeline} summarizes how the three data sources are combined.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{Images/pipeline.pdf}
+\caption{Each Kaggle song is linked to its artist through MusicBrainz to obtain the Artist Popularity Score (APS) and to its album to obtain the cover image. The cover is encoded by CLIP and reduced to 20 principal-component scores. M0 uses only the inputs in the blue region (audio features and APS); M1 uses the blue region plus the orange region (the cover scores).}\label{fig:pipeline}
+\end{figure}
+
+\subsubsection{Song data}
+
+We use the Kaggle \emph{Song Popularity Dataset} by M.~Yasser~H. \citep{yasserh_kaggle}, the same source as \citet{raj2023}. It contains 18,835 rows and 15 columns: the song title, Spotify popularity (0--100), and 13 Spotify audio features. We use the ten continuous features also used by \citet{raj2023}: duration, acousticness, danceability, energy, instrumentalness, liveness, loudness, speechiness, tempo, and valence (definitions in Table~\ref{tab:vars}, Appendix~\ref{app:vars}). Key, mode, and time signature are excluded, as in the original study. The dataset has no artist column.
+
+\subsubsection{Response variable}
+
+The response $Y_i$ is the Spotify popularity index of song $i$, an integer from 0 to 100 that Spotify computes mainly from how many times a track has been played and how recent those plays are. A higher value means a more popular song. It is a relative score, not a count of streams, and the dataset records it at a single point in time. In the estimation sample the mean is 55.0 and the median 60, and the distribution is skewed to the left, with a cluster of songs at or near zero.
+
+The lower end of the distribution is small. Of the 6,181 songs, 61 (1.0\%) have a popularity of 0, 312 (5.0\%) have a popularity of 10 or less, and 646 (10.5\%) are at or below the sample's 10th percentile of 22. These songs come from 254 different artists, and their mean APS (65.9) is almost the same as that of the other songs (65.5), so the lower end does not consist of songs by unknown artists. We do not fit a separate model to these songs. Every quantile model, including $\tau = 0.10$, is estimated on all 6,181 songs: the check loss \eqref{eq:check} places the fitted $\tau$-quantile so that about a fraction $\tau$ of the songs lie below it, and all songs contribute to the fit.
+
+The response is the same in every model: M0 and M1 predict the same $Y_i$ for the same songs, and only the predictors differ. What changes across our results is the quantile $\tau$, which selects the part of the popularity distribution being modeled. For example, $Q_{0.90}(Y_i)$ is the popularity level that 90\% of songs with the same characteristics fall below, so a coefficient at $\tau = 0.90$ describes how a predictor shifts the top of the distribution.
+
+\subsubsection{Cleaning}
+
+Table~\ref{tab:attrition} lists every step that removes songs. Of the 18,835 rows, 3,909 (20.8\%) are exact duplicates of another row. \citet{raj2023} report results on all 18,835 rows, so these songs were counted two or more times, which understates standard errors. We keep one copy of each. We also remove two songs with a tempo of zero, which is a failed measurement. Duration and loudness have long tails, so both are clipped (winsorized) at their 0.5th and 99.5th percentiles to limit the leverage of a few extreme songs. Finally, all predictors are z-scored within the estimation sample, so every coefficient is in \emph{popularity points per one standard deviation} and effects can be compared directly.
+
+\subsubsection{Artist matching}
+
+Each song was matched to an artist by searching for its title on MusicBrainz \citep{musicbrainz}, an open music database, and selecting the candidate recording whose track duration matched the dataset's duration exactly or, failing that, most closely, preferring artists already known from the ranking list. Of the 18,835 raw rows, 16,012 were matched. The rest had no search result (1,562), no title or duration match (1,227), remained ambiguous (32), or had an unsearchable title (2). For songs credited to several artists, the artist score belongs to the primary artist where that artist is ranked (93\% of the estimation sample) and otherwise to a featured artist.
+
+\subsubsection{Artist Popularity Score}
+% TODO: name and cite the source of the artist streaming ranking.
+
+For about 3,000 ranked artists we have lifetime Spotify streams $S$ and current daily streams $D$. Both are heavily skewed, so each is converted to a percentile rank of $\log(1+\cdot)$ among the ranked artists, and the two are averaged:
+\begin{equation}
+  \text{APS} = 0.5\,P_{\text{lifetime}} + 0.5\,P_{\text{daily}} \in [0, 100]
+\end{equation}
+APS therefore combines long-run fame and current momentum. Songs are linked to the ranking on artist name \emph{and} lifetime streams, because some names (e.g.\ ``Eve'') belong to more than one ranked artist. Only songs whose artist is ranked receive an APS. This is the largest reduction in the sample (Table~\ref{tab:attrition}), and it means the estimation sample consists of songs by comparatively well-known artists. Results should not be generalized to all songs.
+
+\subsubsection{Album covers}
+
+Each song in the APS sample was searched on MusicBrainz again, now by title and artist. Among the matching recordings we prefer one whose length is within 10 seconds of the song's duration, official releases over bootlegs, and original albums, singles, and EPs over compilations and live albums. The front cover of the chosen release group was downloaded from the Cover Art Archive \citep{coverartarchive} at $500\times500$ pixels. Covers were found for 6,008 of the 6,181 songs (97.2\%), corresponding to 4,330 distinct albums. Songs from the same album therefore share one image and identical cover features. This does not remove information the model needs: differences in popularity between songs on the same album are carried by their audio features, and the cover is meant to describe the release, not the individual track. The shared covers are taken into account in estimation, where PCA is fitted on distinct covers and songs that share a cover are placed in the same cluster.
+
+\begin{table}[!tbp]
+\centering
+\caption{Construction of the estimation samples.}\label{tab:attrition}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step & Songs remaining & Removed \\
+\midrule
+Rows in the Kaggle file & 18,835 & -- \\
+After removing exact duplicate rows & 14,926 & 3,909 \\
+After removing tempo $=0$ & 14,924 & 2 \\
+After keeping songs whose artist has an APS (\textbf{M0 sample}) & 6,181 & 8,743 \\
+After keeping songs with a downloaded cover (\textbf{M1 sample}) & 6,008 & 173 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize M0 sample: 1,690 artists. M1 sample: 1,663 artists, 4,330 distinct covers.
+\end{table}
+
+\subsubsection{Estimation samples}
+
+The 6,181 songs in the M0 sample have a mean popularity of 55.0 (SD 20.8, median 60). Popularity is left-skewed, with a cluster of songs at or near zero. Correlations among the predictors are moderate: the largest variance inflation factor is 3.45 (energy), so multicollinearity is not a concern. Songs with a cover are slightly more popular than the 173 without one (55.1 vs.\ 50.0) and have more popular artists (APS 65.6 vs.\ 60.2). The cover models are therefore compared with the baseline on exactly the same 6,008 songs.
+
+\subsection{Model}
+
+\subsubsection{Choice of predictors and model selection}
+
+The predictors were fixed before estimation rather than chosen by screening. The ten audio features are those of \citet{raj2023}, which keeps our results comparable with theirs, and APS and the cover components are added because each answers a question of the study. We did not use stepwise selection or the lasso: choosing predictors on the same data used for testing makes the reported $p$-values too small, and dropping a feature at one quantile would make the coefficients incomparable across quantiles. Collinearity is low (largest variance inflation factor 3.45). Model selection is instead done out of sample. M0 and M1 are compared with grouped cross-validation on held-out artists, and the number of cover components $k$ is examined over a range of values (Figure~\ref{fig:k}) and chosen by nested cross-validation as a check on the fixed choice $k = 20$. % TODO: report the k chosen by nested CV (notebook section 6b).
+
+\subsubsection{Baseline model (M0)}
+
+For $\tau \in \mathcal{T} = \{0.10, 0.25, 0.50, 0.75, 0.90\}$, the quantiles used by \citet{raj2023},
+\begin{equation}\label{eq:m0}
+  Q_\tau\!\left(Y_i \mid \tilde{\mathbf{x}}_i, \widetilde{\text{APS}}_i\right) = \beta_0(\tau) + \sum_{j=1}^{10}\beta_j(\tau)\,\tilde x_{ij} + \gamma(\tau)\,\widetilde{\text{APS}}_i
+\end{equation}
+where $Y_i$ is the popularity of song $i$, $\tilde x_{ij}$ are the standardized audio features and $\widetilde{\text{APS}}_i$ is the standardized artist score. The model is estimated by \eqref{eq:check} separately at each $\tau$. It assumes that each conditional quantile is linear in the standardized predictors; we discuss this assumption in Section~\ref{sec:limits}.
+
+\subsubsection{Adding album covers (M1)}
+
+Each cover image $I_i$ is passed through the image encoder $f$ of CLIP \citep{radford2021} (ViT-B/32), a network trained on 400 million image--caption pairs to place images near text that describes them. CLIP is used frozen, without any training on our data. Compared with networks trained to recognize objects, it encodes style, mood, medium, and typography \citep{goh2021}, and its features predict human ratings of image aesthetics \citep{hentschel2022}; these are what distinguish album covers. Each embedding is normalized to unit length, $z_i = f(I_i)/\lVert f(I_i)\rVert \in \mathbb{R}^{512}$. Because CLIP learned from images and captions collected on the internet, its features reflect what is common and well described online; Section~\ref{sec:limits} discusses what this means for our results.
+
+Using all 512 numbers would mean 512 extra coefficients per quantile, estimated from about 1,600 independent artist clusters. We therefore compress the embeddings with principal component analysis (PCA), fitted on the distinct covers so that albums with many songs do not dominate. The first principal component (PC) is the direction in which covers differ most, the second the next largest, orthogonal to the first, and so on. Every cover receives a score on each PC. The $k$ standardized scores $\tilde{\mathbf{u}}_i$ enter the model linearly:
+\begin{equation}\label{eq:m1}
+  Q_\tau\!\left(Y_i \mid \tilde{\mathbf{x}}_i, \widetilde{\text{APS}}_i, \tilde{\mathbf{u}}_i\right) = \beta_0(\tau) + \tilde{\mathbf{x}}_i^\top\boldsymbol\beta(\tau) + \gamma(\tau)\,\widetilde{\text{APS}}_i + \tilde{\mathbf{u}}_i^\top\boldsymbol\theta(\tau)
+  \qquad \tilde{\mathbf{u}}_i \in \mathbb{R}^{k}
+\end{equation}
+The response $Y_i$ is unchanged from M0, and the two models are compared on the same 6,008 songs; M0 is the special case $\boldsymbol\theta(\tau) = \mathbf{0}$. M1 is linear in the cover features but nonlinear in the pixels, because CLIP is a deep network. PCA never uses popularity, so the cover features are not tuned to the outcome. The main model uses $k = 20$, fixed before seeing any results. PCA is not run separately within popularity groups, because that would build the predictors from the outcome. Instead, the same cover directions enter every quantile and each quantile has its own coefficients $\boldsymbol\theta(\tau)$.
+
+\subsubsection{Inference}
+
+The 6,181 songs come from 1,690 artists. Songs by the same artist share an APS and often a sound and an audience, so they are not independent. We therefore treat each artist as a \emph{cluster}: a group of songs whose errors may be correlated with each other but are independent of the errors of other groups. The clusters are defined by artist, not found by a clustering algorithm. We use the cluster-robust sandwich covariance for quantile regression of \citet{parente2016}, which builds the standard errors from sums over clusters rather than over individual songs. For M1, artists who share an album cover are merged into one cluster (1,604 clusters), and the same clusters define the cross-validation folds below. To test whether a slope differs between quantiles, e.g.\ $H_0: \beta_j(0.90) = \beta_j(0.10)$, we use Wald tests built from the same covariance, with Holm's correction \citep{holm1979} across coefficients.
+
+\subsubsection{Out-of-sample evaluation}
+
+Each model is fitted with 5-fold cross-validation grouped by artist, so that every test fold contains only artists the model has never seen. The pseudo-$R^2$ in \eqref{eq:r1} is computed on the held-out songs. Standardization and PCA are refitted within each training fold. The gain from the cover, $\Delta(\tau) = R^1_{\text{M1}}(\tau) - R^1_{\text{M0}}(\tau)$, is the difference between the two out-of-sample values.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\FloatBarrier
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Audio features and artist popularity (M0)}
+
+Table~\ref{tab:m0} reports the M0 coefficients with artist-clustered standard errors, and Figure~\ref{fig:m0} shows how each coefficient changes across quantiles compared with the OLS estimate.
+
+\begin{table}[!tbp]
+\centering
+\caption{M0 quantile-regression coefficients (popularity points per +1 SD of the predictor). $n$ = 6,181 songs, 1,690 artists. Artist-clustered significance: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\label{tab:m0}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+\midrule
+Intercept         & 22.08$^{***}$ & 45.23$^{***}$ & 60.40$^{***}$ & 69.55$^{***}$ & 76.11$^{***}$ \\
+Duration          & 0.46 & 0.66 & 0.76$^{**}$ & 0.53$^{**}$ & 0.19 \\
+Acousticness      & 0.08 & $-$0.88 & $-$1.48$^{***}$ & $-$1.34$^{***}$ & $-$0.65$^{**}$ \\
+Danceability      & 2.71$^{***}$ & 1.16$^{*}$ & 0.29 & 0.85$^{***}$ & 1.41$^{***}$ \\
+Energy            & $-$2.18 & $-$1.50$^{*}$ & $-$2.37$^{***}$ & $-$1.71$^{***}$ & $-$1.45$^{***}$ \\
+Instrumentalness  & $-$1.18$^{***}$ & $-$1.60$^{***}$ & $-$0.95$^{**}$ & $-$0.92$^{***}$ & $-$0.78$^{***}$ \\
+Liveness          & $-$0.86 & $-$1.35$^{***}$ & $-$1.21$^{***}$ & $-$0.61$^{***}$ & $-$0.35$^{*}$ \\
+Loudness          & 0.72 & 2.16$^{**}$ & 2.60$^{***}$ & 1.72$^{***}$ & 1.83$^{***}$ \\
+Speechiness       & 0.11 & $-$0.71 & $-$0.36 & $-$0.58$^{**}$ & $-$0.32 \\
+Tempo             & 0.60 & 0.61 & $-$0.41 & $-$0.32 & $-$0.09 \\
+Valence           & 0.38 & $-$1.16$^{*}$ & $-$0.39 & $-$0.65$^{***}$ & $-$1.06$^{***}$ \\
+\textbf{APS}      & 0.63 & \textbf{2.08}$^{***}$ & \textbf{2.98}$^{***}$ & \textbf{2.89}$^{***}$ & \textbf{2.85}$^{***}$ \\
+\midrule
+Pseudo-$R^2$ (in-sample)     & 0.010 & 0.014 & 0.026 & 0.040 & 0.055 \\
+Pseudo-$R^2$ (out-of-sample) & $-$0.000 & 0.008 & 0.022 & 0.037 & 0.050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{Images/model_coefficients_by_quantile.png}
+\caption{M0 coefficients across quantiles with 95\% artist-clustered confidence intervals (black), compared with the OLS estimate and its 95\% interval (red). The APS panel is outlined.}\label{fig:m0}
+\end{figure}
+
+Artist popularity is the strongest and most consistent predictor in the model. From $\tau = 0.25$ upward, a one-SD higher APS is associated with a conditional quantile 2.1--3.0 points higher, more than any single audio feature at those quantiles. At $\tau = 0.10$ the coefficient is small and not significant. The difference between the 90th and 10th percentile slopes (2.23 points) is the only one among the twelve coefficients that is significant after Holm correction ($p_{\text{Holm}} = 0.010$; Appendix~\ref{app:extra}). In practical terms, for a song with average audio features, the predicted median popularity is 55.7 for an artist at the 10th percentile of APS and 63.8 for one at the 90th percentile; the predicted 90th percentile is 71.6 and 79.3. The predicted 10th percentile hardly differs (21.1 and 22.8). Artist popularity is associated with a higher middle and top of the distribution, but not with a higher bottom: songs by very popular artists can still sit near zero, typically lesser-known album tracks and features (Figure~\ref{fig:aps}).
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{Images/aps_quantile_lines.png}
+\caption{Fitted popularity quantiles against the Artist Popularity Score, with audio features held at their mean (gray: individual songs). The lines fan out: APS raises the upper quantiles but leaves the 10th percentile almost flat.}\label{fig:aps}
+\end{figure}
+
+The audio features point to production quality rather than mood. Loudness has a positive association at every quantile above 0.10 (up to 2.6 points per SD at the median). Energy is negative \emph{given} loudness, so among equally loud tracks those with lower perceived intensity tend to be more popular. Acousticness, instrumentalness, and liveness are negative at most quantiles: in this sample, polished, vocal, studio recordings are more popular. Danceability is positive at the tails (2.7 points at $\tau = 0.10$, 1.4 at $\tau = 0.90$) but not at the median, and valence is negative among popular songs. None of the audio slopes differs significantly between the 10th and 90th percentiles after correction, so the quantile pattern for audio features is weaker than \citet{raj2023} suggest. Two differences in method contribute: we remove duplicates, which otherwise count some songs several times, and we use clustered standard errors, which are up to twice as large as the default ones for some coefficients.
+
+The model explains only a small share of the variation in popularity. In-sample pseudo-$R^2$ rises from 0.010 at $\tau = 0.10$ to 0.055 at $\tau = 0.90$, close to the 0.011--0.07 reported by \citet{raj2023}. The OLS $R^2$ is 0.033. Out of sample the values are almost unchanged, so the model does not overfit. At $\tau = 0.10$ the out-of-sample value is essentially zero ($-0.0001$): neither the audio features nor APS help predict how low a song's popularity can fall. Such low values are typical for popularity prediction from track descriptors. Much of what makes a song popular, such as playlist placement, marketing, release timing, and whether a track is a single or an album filler, is not in the data.
+
+\subsection{Album covers (M1)}
+
+Table~\ref{tab:m1} compares M0 and M1 on the same 6,008 songs and the same cross-validation folds, and Figure~\ref{fig:k} shows how the out-of-sample fit changes with the number of cover components $k$.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.72\textwidth]{Images/k_sensitivity.png}
+\caption{Out-of-sample pseudo-$R^2$ by number of CLIP cover components $k$ ($k = 0$ is M0, dashed line the main model with $k = 20$). Covers help most at the upper quantiles; at $\tau \le 0.25$ adding components only adds noise, and by $k = 50$ the fit falls again at every quantile, a sign of overfitting.}\label{fig:k}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering
+\caption{Does the album cover add information? M0 (audio + APS) vs.\ M1 (audio + APS + 20 CLIP cover PCs) on the same songs and artist-grouped folds.}\label{tab:m1}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+\midrule
+Out-of-sample pseudo-$R^2$, M0 & $-$0.0014 & 0.0085 & 0.0232 & 0.0363 & 0.0488 \\
+Out-of-sample pseudo-$R^2$, M1 & $-$0.0021 & 0.0028 & 0.0260 & 0.0422 & 0.0582 \\
+Gain $\Delta(\tau)$ & $-$0.0007 & $-$0.0057 & 0.0029 & 0.0059 & 0.0095 \\
+Cover only, out-of-sample pseudo-$R^2$ & $-$0.0048 & $-$0.0009 & 0.0084 & 0.0180 & 0.0239 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adding cover features improves prediction of the upper quantiles. It raises the out-of-sample pseudo-$R^2$ at $\tau = 0.75$ by 0.006 and at $\tau = 0.90$ by 0.010, a relative improvement of about 16\% and 19\%. At the median the gain is small (0.003), and at $\tau \le 0.25$ there is no gain; at $\tau = 0.25$ the extra coefficients slightly hurt prediction. These gains are measured on artists the models were not fitted to, so they are not an artifact of overfitting. Covers alone, without audio or APS, predict about half as much as M0 at the upper quantiles. The cover is informative on its own, but not more informative than the audio features combined with the artist. Both models are also well calibrated: out of sample, the share of songs at or below the predicted $\tau$-quantile is within half a percentage point of $\tau$. % TODO: if nested CV (notebook section 6b) chooses a different k, report it here.
+
+A natural concern is that the cover signal is just artist fame in disguise. A cover often shows the artist's name, and CLIP can read text and may recognize famous artists, so cover features could act as a proxy for fame. Covers do carry some of that information: the 20 PCs predict APS with an out-of-sample $R^2$ of 0.13. However, adding the covers barely changes the APS coefficient (from 3.01 to 2.95 at the median and from 2.82 to 2.86 at $\tau = 0.90$), and the cover gain is measured with APS already in the model. The cover predicts popularity \emph{beyond} the artist's fame, not instead of it.
+
+To see which visual features drive the result, we have to interpret the components. A principal component is a direction in CLIP's 512-dimensional space, not a named visual feature, so its coefficient means little until we see which covers lie at each end of it. For the components that matter most we therefore look at the eight covers with the highest and the eight with the lowest scores (Appendix~\ref{app:covers}). Table~\ref{tab:pcs} reports the coefficients of all 20 components. Most are small and not significant after Holm correction. The exceptions are PC2 at $\tau = 0.50$, $0.75$, and $0.90$; PC1, PC8, and PC9 at $\tau = 0.90$; PC3 at $\tau = 0.50$; PC11 at $\tau = 0.75$; and PC6 at $\tau = 0.10$. Only PC2 is significant at more than one quantile, which makes it the most robust result; coefficients that are significant at only one quantile, especially at $\tau = 0.10$ where estimates are least precise, should be read with caution.
+
+\begin{table}[!tbp]
+\centering
+\caption{M1 coefficients of all 20 cover components (popularity points per +1 SD of the component score). Significance uses artist-clustered $p$-values with Holm correction across the 20 components at each $\tau$: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\label{tab:pcs}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Component & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+\midrule
+PC1  & 0.66 & 1.44 & 0.71 & 0.83 & 0.85$^{**}$ \\
+PC2  & $-$1.29 & $-$1.19 & $-$1.73$^{***}$ & $-$1.29$^{***}$ & $-$1.18$^{***}$ \\
+PC3  & $-$0.41 & 0.86 & 1.20$^{**}$ & 0.68 & 0.65 \\
+PC4  & $-$0.34 & $-$0.49 & $-$0.53 & $-$0.47 & $-$0.21 \\
+PC5  & 2.56 & 0.03 & 0.47 & 0.19 & 0.52 \\
+PC6  & 2.55$^{**}$ & 0.24 & $-$0.67 & $-$0.52 & $-$0.17 \\
+PC7  & $-$0.82 & $-$0.25 & 0.66 & 0.53 & 0.52 \\
+PC8  & $-$1.15 & $-$0.66 & 0.41 & 0.50 & 0.69$^{**}$ \\
+PC9  & 0.79 & 0.79 & 0.19 & 0.05 & 0.56$^{**}$ \\
+PC10 & $-$0.62 & $-$0.27 & 0.17 & $-$0.17 & $-$0.25 \\
+PC11 & $-$1.22 & 0.25 & 0.46 & 0.70$^{**}$ & 0.56 \\
+PC12 & 0.73 & 0.57 & 0.31 & 0.04 & $-$0.15 \\
+PC13 & 0.54 & 0.34 & 0.39 & 0.28 & $-$0.04 \\
+PC14 & $-$0.42 & 0.38 & $-$0.18 & $-$0.13 & $-$0.23 \\
+PC15 & $-$0.76 & $-$0.86 & $-$0.11 & $-$0.11 & 0.05 \\
+PC16 & 0.55 & 0.28 & $-$0.11 & $-$0.26 & $-$0.03 \\
+PC17 & 0.49 & 0.10 & $-$0.13 & $-$0.42 & $-$0.24 \\
+PC18 & 1.00 & 0.14 & 0.10 & $-$0.04 & $-$0.08 \\
+PC19 & 0.76 & $-$0.16 & 0.09 & 0.43 & 0.59 \\
+PC20 & $-$2.31$^{*}$ & $-$1.23 & $-$0.47 & $-$0.29 & $-$0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PC2 contrasts posed portraits of the artist with large title lettering, common on hip-hop, rap, and Latin urban releases, with minimalist, abstract graphic designs. Its coefficient is negative at $\tau = 0.50$, $0.75$, and $0.90$ ($-1.73$, $-1.29$, and $-1.18$ points per SD), so among otherwise similar songs by similarly popular artists, minimalist covers are associated with higher popularity in the middle and upper part of the distribution. PC1 is largely a release-era axis. At one end are recent, dark, digitally produced covers, many carrying explicit-content labels, and at the other are covers of 1960s--80s records and greatest-hits compilations. Its positive coefficient at $\tau = 0.90$ (0.85 points per SD) is consistent with Spotify popularity rewarding recent plays, and it shows that part of the cover signal stands in for release year. PC8, the third component with a large coefficient at $\tau = 0.90$, separates English-language pop groups from Spanish-language solo ballad singers and is positive at $\tau = 0.90$ (0.69 points per SD), which may reflect market and audience rather than design.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\FloatBarrier
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+Quantile regression shows that the relationships behind Spotify popularity are not the same across the distribution. After removing duplicate rows and accounting for several songs per artist, the artist's popularity is the most important and most consistent predictor. Its coefficient grows from near zero at the 10th percentile to about 3 points per standard deviation from the median upward. Audio features play a smaller role: loud, studio-produced, vocal tracks tend to be more popular, but none of their coefficients changes significantly across quantiles. Turning the problem into an imaging one adds information: CLIP features of the album cover improve out-of-sample prediction of the 75th and 90th percentiles by 16--19\%, and this is not explained by artist fame. Nothing we measure predicts the lower tail well, which suggests that whether a song ends up near zero depends on factors outside the data, such as playlisting and promotion.
+
+\subsection{Limitations}\label{sec:limits}
+
+The main limitation of the model is its linear form. Each conditional quantile is assumed to be a linear function of the standardized predictors, with no interactions and no curvature. If the true relation is nonlinear, for example if APS matters more for some kinds of songs than for others, the coefficients describe the best linear approximation at each quantile rather than the true shape, and the differences across quantiles that we report could partly reflect this misspecification. The evidence we have is reassuring but limited: out-of-sample fit is almost the same as in-sample fit, and the share of held-out songs below each predicted quantile is within half a percentage point of $\tau$. These checks concern the predicted quantiles as a whole and do not test the functional form of individual predictors. The cover features are nonlinear functions of the pixels, but they too enter linearly.
+
+Each quantile is also fitted separately, without a constraint that the fitted quantiles be ordered, so for unusual combinations of predictors the predicted 75th percentile can fall below the predicted 50th. The models explain little of the variation in popularity (pseudo-$R^2$ of at most 0.06), and important determinants such as release year, genre, playlist placement, and promotion are not in the data. Because Spotify popularity rewards recent plays, release year is related to both cover style and popularity, and the release-era component PC1 shows that part of the cover signal reflects it. Since our aim is descriptive, these omitted variables do not invalidate the estimates, but they limit how the coefficients can be read: a cover component's coefficient may describe the era or market a cover belongs to rather than its design.
+
+The cover features depend on how CLIP was trained. Its 400 million image--caption pairs were collected from the internet with search queries built from English Wikipedia \citep{radford2021}, and models of this kind represent a concept well only if it appears often in their training data \citep{udandarao2024}. Famous, recent, and English-language releases are shared and described online far more often than others, so directions in CLIP's feature space can separate covers by how familiar or how Western they are, and not only by their design. Training on English image--text pairs weakens such models on content from other cultures and regions \citep{pouget2024}, and CLIP reproduces social and cultural associations present in its training data \citep{agarwal2021,wolfe2022}. PC8, which separates English-language pop groups from Spanish-language ballad singers, is likely an example. CLIP also reads text in images: printed words can change what it recognizes in a picture \citep{goh2021}, and spelling occupies its own subspace of the image features \citep{materzynska2022}. Because most covers show the artist's name or the album title, part of the cover signal may come from text rather than imagery. The check in Section~\ref{sec:results}, where adding the covers barely changes the APS coefficient, rules out that the cover signal is mainly artist fame, but it does not rule out language or market effects. PCA compresses the embeddings without using popularity, so the components are the directions in which covers differ most, which need not be the directions that matter most for popularity, and the number of components is a choice. We also report the out-of-sample gain from the cover without a confidence interval, so we cannot say how much of the gain at the upper quantiles could arise by chance.
+
+Finally, the sample is restricted to songs by ranked, comparatively well-known artists, so the results may not hold for songs by less established artists.
+
+\subsection{Future work}
+
+Several extensions follow naturally. Nonlinear models, such as neural networks trained with the check loss \eqref{eq:check} or quantile regression forests, could capture interactions, for example a cover style that is associated with popularity only for famous artists. Release year, available from MusicBrainz, and genre would be useful additional controls. Averaging the covers within each popularity quantile in CLIP space, and showing the real covers nearest to each average, would give a visual summary of what typical covers look like at each level of popularity. Finally, masking the text on covers, or projecting out CLIP's text subspace \citep{materzynska2022}, would show whether the cover signal is visual or partly a reading of the artist's name.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{unsrtnat}
+\bibliography{bibliography}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\appendix
+\section{Variables}\label{app:vars}
+
+\begin{table}[h]
+\centering
+\caption{Variables in the models. Audio-feature definitions follow Spotify's documentation.}\label{tab:vars}
+\small
+\begin{tabular}{@{}llp{0.47\textwidth}l@{}}
+\toprule
+Variable & Role & Meaning & Scale \\
+\midrule
+Popularity & Outcome & Spotify popularity index, driven mainly by recent plays & 0--100 \\
+Duration & Audio & Track length (winsorized) & ms \\
+Acousticness & Audio & Confidence the track is acoustic & 0--1 \\
+Danceability & Audio & Suitability for dancing (tempo, rhythm stability, beat strength) & 0--1 \\
+Energy & Audio & Perceived intensity and activity & 0--1 \\
+Instrumentalness & Audio & Likelihood the track has no vocals & 0--1 \\
+Liveness & Audio & Probability of a live recording & 0--1 \\
+Loudness & Audio & Average loudness (winsorized) & dB \\
+Speechiness & Audio & Presence of spoken words & 0--1 \\
+Tempo & Audio & Estimated speed & BPM \\
+Valence & Audio & Musical positivity & 0--1 \\
+APS & Artist & $0.5\,P_{\text{lifetime}} + 0.5\,P_{\text{daily}}$ (percentiles of log streams) & 0--100 \\
+Cover PCs 1--20 & Cover & Principal-component scores of the CLIP cover embedding & z-scores \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Summary statistics, M0 sample ($n$ = 6,181), original units.}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Variable & Mean & SD & Min & Median & Max & Skew \\
+\midrule
+Popularity & 54.96 & 20.81 & 0 & 60 & 100 & $-$0.86 \\
+Duration (s) & 220.6 & 50.2 & 84.2 & 214.9 & 468.5 & 1.11 \\
+Acousticness & 0.229 & 0.263 & 0.000 & 0.117 & 0.996 & 1.22 \\
+Danceability & 0.632 & 0.154 & 0.107 & 0.642 & 0.975 & $-$0.31 \\
+Energy & 0.662 & 0.200 & 0.004 & 0.687 & 0.997 & $-$0.56 \\
+Instrumentalness & 0.034 & 0.135 & 0.000 & 0.000 & 0.966 & 4.89 \\
+Liveness & 0.182 & 0.144 & 0.012 & 0.124 & 0.975 & 2.13 \\
+Loudness (dB) & $-$6.98 & 3.12 & $-$25.96 & $-$6.33 & $-$1.68 & $-$1.24 \\
+Speechiness & 0.102 & 0.102 & 0.022 & 0.056 & 0.891 & 2.01 \\
+Tempo (BPM) & 121.3 & 28.7 & 57.0 & 120.1 & 216.1 & 0.46 \\
+Valence & 0.538 & 0.240 & 0.033 & 0.539 & 0.984 & $-$0.03 \\
+APS & 65.49 & 28.01 & 0.90 & 73.40 & 99.97 & $-$0.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Additional results}\label{app:extra}
+
+\begin{table}[h]
+\centering
+\caption{Slope-equality tests, $H_0: \beta_j(0.90) = \beta_j(0.10)$, artist-clustered Wald tests with Holm correction across the eleven slopes.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variable & $\hat\beta_j(0.90) - \hat\beta_j(0.10)$ & SE & $p$ & Holm $p$ \\
+\midrule
+Duration & $-$0.27 & 0.74 & 0.711 & 1.000 \\
+Acousticness & $-$0.73 & 1.47 & 0.621 & 1.000 \\
+Danceability & $-$1.30 & 0.83 & 0.119 & 1.000 \\
+Energy & 0.73 & 2.04 & 0.720 & 1.000 \\
+Instrumentalness & 0.41 & 0.36 & 0.254 & 1.000 \\
+Liveness & 0.51 & 0.61 & 0.404 & 1.000 \\
+Loudness & 1.12 & 1.25 & 0.371 & 1.000 \\
+Speechiness & $-$0.43 & 1.48 & 0.773 & 1.000 \\
+Tempo & $-$0.68 & 1.05 & 0.519 & 1.000 \\
+Valence & $-$1.44 & 0.93 & 0.123 & 1.000 \\
+\textbf{APS} & \textbf{2.23} & 0.67 & \textbf{0.001} & \textbf{0.010} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Predicted popularity quantiles for a song with average audio features, by the artist's APS.}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+APS (percentile among artists) & $\tau=0.10$ & $\tau=0.25$ & $\tau=0.50$ & $\tau=0.75$ & $\tau=0.90$ \\
+\midrule
+21.0 (10th) & 21.1 & 41.9 & 55.7 & 65.0 & 71.6 \\
+43.2 (25th) & 21.6 & 43.6 & 58.0 & 67.3 & 73.8 \\
+73.4 (50th) & 22.3 & 45.8 & 61.2 & 70.4 & 76.9 \\
+89.6 (75th) & 22.6 & 47.0 & 63.0 & 72.0 & 78.6 \\
+97.3 (90th) & 22.8 & 47.6 & 63.8 & 72.8 & 79.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Extreme covers of the main cover components}\label{app:covers}
+
+Each panel shows the eight covers with the highest (top row) and the eight with the lowest (bottom row) scores on one component. These are the three components with the largest coefficients at $\tau = 0.90$ (Table~\ref{tab:pcs}); they are the basis for the interpretations in Section~\ref{sec:results}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Images/extremes_z_pc2.jpg}\\[4pt]
+\includegraphics[width=\textwidth]{Images/extremes_z_pc1.jpg}
+\caption{Covers with the highest (top row of each panel) and lowest (bottom row) scores on cover components PC2 (upper panel) and PC1 (lower panel).}\label{fig:covers}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Images/extremes_z_pc8.jpg}
+\caption{Covers with the highest (top) and lowest (bottom) scores on cover component PC8.}\label{fig:pc8}
+\end{figure}
+
+\end{document}
